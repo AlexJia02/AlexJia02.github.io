@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e6df">
+  <meta name="description" content="A quiet visual field note on movement, encounters, leverage, and becoming.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The World & Me — Chapter I">
+  <meta property="og:description" content="A quiet visual field note on movement, encounters, leverage, and becoming.">
+  <title>The World & Me — Chapter I</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <style>
+    :root {
+      --paper: #e9e6df;
+      --paper-deep: #d8d5cd;
+      --ink: #20231f;
+      --muted: #77796f;
+      --line: rgba(32,35,31,.18);
+      --gold: #b69a68;
+      --blue: #8ca8b6;
+      --night: #111a20;
+      --night-soft: #1d2b32;
+      --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --progress: 0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--paper); }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: var(--sans); -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { color: var(--paper); background: #657d82; }
+    .progress {
+      position: fixed; z-index: 20; inset: 0 auto auto 0; height: 2px;
+      width: calc(var(--progress) * 1%); background: var(--gold); transform-origin: left;
+    }
+    .topbar {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 27px clamp(22px, 5vw, 76px); color: rgba(32,35,31,.72);
+      font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .topbar-mark { display: flex; align-items: center; gap: 10px; }
+    .mark {
+      display: inline-grid; place-items: center; width: 22px; height: 22px;
+      border: 1px solid rgba(32,35,31,.35); border-radius: 50%;
+      font: 11px var(--serif); letter-spacing: 0;
+    }
+    .topbar nav { display: flex; gap: clamp(18px, 3vw, 42px); }
+    .topbar nav a { position: relative; padding: 7px 0; }
+    .topbar nav a::after {
+      content: ""; position: absolute; left: 0; bottom: 1px; width: 100%;
+      height: 1px; background: currentColor; transform: scaleX(0);
+      transform-origin: right; transition: transform .45s ease;
+    }
+    .topbar nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .hero {
+      position: relative; min-height: max(740px, 100svh); display: grid;
+      align-items: center; overflow: hidden; isolation: isolate;
+      background:
+        radial-gradient(ellipse at 76% 40%, rgba(255,255,255,.58), transparent 39%),
+        radial-gradient(ellipse at 11% 80%, rgba(182,154,104,.12), transparent 35%),
+        linear-gradient(135deg, #efede7 0%, #e6e3dc 58%, #d8d9d3 100%);
+    }
+    #sky { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: .65; }
+    .hero-grain, .grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: .12; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+    .hero-inner {
+      position: relative; z-index: 2; width: min(1280px, 100%); margin: 0 auto;
+      padding: 130px clamp(24px, 8vw, 130px) 115px; display: grid;
+      grid-template-columns: 1fr minmax(300px, .88fr); align-items: center; gap: 5vw;
+    }
+    .hero-copy { position: relative; z-index: 3; }
+    .eyebrow, .section-index {
+      color: var(--muted); font-size: 9px; font-weight: 500; letter-spacing: .27em;
+      text-transform: uppercase;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 13px; margin-bottom: 34px; }
+    .eyebrow::before { content: ""; width: 27px; height: 1px; background: var(--gold); }
+    h1 {
+      max-width: 760px; margin: 0 0 24px; font: 400 clamp(64px, 9.2vw, 142px)/.86 var(--serif);
+      letter-spacing: -.075em;
+    }
+    h1 span { display: block; }
+    h1 span:last-child { margin-left: clamp(34px, 8vw, 115px); font-style: italic; font-weight: 400; }
+    .hero-sub {
+      margin: 38px 0 0 clamp(0px, 8vw, 118px); color: #66695f;
+      font: italic 17px/1.65 var(--serif); letter-spacing: .015em;
+    }
+    .chapter {
+      margin: 50px 0 0 clamp(0px, 8vw, 118px); display: flex; align-items: center; gap: 15px;
+      color: #85877d; font-size: 8px; letter-spacing: .24em; text-transform: uppercase;
+    }
+    .chapter::before { content: ""; width: 35px; height: 1px; background: var(--line); }
+    .hero-art {
+      position: relative; width: min(100%, 590px); aspect-ratio: 1; justify-self: center;
+      transform: translate3d(var(--mx, 0px), var(--my, 0px), 0); transition: transform .25s ease-out;
+    }
+    .hero-art svg { width: 100%; height: 100%; overflow: visible; }
+    .orbit { fill: none; stroke: rgba(77,91,87,.28); stroke-width: .8; }
+    .orbit-dash { stroke-dasharray: 2 8; }
+    .orbit-strong { stroke: rgba(119,132,124,.58); }
+    .orb-core { fill: url(#core); filter: drop-shadow(0 12px 26px rgba(87,103,93,.2)); }
+    .orbit-point { fill: #b99d6b; }
+    .orbit-small { fill: #f4f0e8; stroke: #a7a394; stroke-width: .7; }
+    .orbit-line { stroke: rgba(68,81,77,.36); stroke-width: .7; fill: none; }
+    .hero-orbit { transform-origin: 300px 300px; animation: orbit 48s linear infinite; }
+    .hero-orbit.reverse { animation-direction: reverse; animation-duration: 67s; }
+    .pulse { transform-origin: center; animation: pulse 5s ease-in-out infinite; }
+    .scroll-cue {
+      position: absolute; bottom: 34px; left: clamp(24px, 5vw, 76px); z-index: 2;
+      display: flex; align-items: center; gap: 13px; color: #7f8179;
+      text-transform: uppercase; letter-spacing: .22em; font-size: 8px;
+    }
+    .scroll-cue i { width: 34px; height: 1px; background: #a6a69b; position: relative; overflow: hidden; }
+    .scroll-cue i::after {
+      content: ""; position: absolute; width: 15px; height: 1px; background: var(--gold);
+      animation: scan 2.2s ease-in-out infinite;
+    }
+    .side-note {
+      position: absolute; right: 34px; bottom: 40px; writing-mode: vertical-rl;
+      color: rgba(32,35,31,.38); font: italic 11px var(--serif); letter-spacing: .16em;
+    }
+    section { position: relative; overflow: hidden; }
+    .passage {
+      min-height: 780px; padding: 150px clamp(24px, 8vw, 130px) 155px;
+      background: var(--paper); display: grid; grid-template-columns: .75fr 1.25fr;
+      align-items: center; gap: 8vw;
+    }
+    .section-copy { max-width: 360px; position: relative; z-index: 2; }
+    .section-index { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+    .section-index span { color: var(--gold); }
+    h2 { margin: 0; font: 400 clamp(42px, 5.3vw, 76px)/.98 var(--serif); letter-spacing: -.055em; }
+    .section-copy p {
+      max-width: 270px; margin: 26px 0 0; color: #77796f;
+      font: italic 16px/1.7 var(--serif);
+    }
+    .route-art { width: 100%; max-width: 780px; justify-self: end; }
+    .route-art svg { width: 100%; display: block; overflow: visible; }
+    .route-path { fill: none; stroke: #87918b; stroke-width: 1.15; stroke-dasharray: 3 7; }
+    .route-path.draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+    .reveal.is-visible .route-path.draw { animation: draw 4.2s cubic-bezier(.2,.65,.2,1) forwards; }
+    .route-node { fill: var(--paper); stroke: #8b9a91; stroke-width: 1.15; }
+    .route-node.hot { fill: #bba070; stroke: #bba070; }
+    .route-halo { fill: none; stroke: rgba(187,160,112,.42); stroke-width: 1; transform-origin: center; animation: halo 4s ease-out infinite; }
+    .encounters {
+      min-height: 760px; color: #e7e4dc; background: #c9c9c0;
+      padding: 135px clamp(24px, 8vw, 130px); isolation: isolate;
+    }
+    .encounters::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        radial-gradient(ellipse at 51% 48%, rgba(248,244,233,.45), transparent 35%),
+        linear-gradient(120deg, #777e78 0%, #475a5d 52%, #25383e 100%);
+    }
+    .encounters .section-index { color: rgba(238,235,225,.55); }
+    .encounters h2 { color: #f0eee7; }
+    .encounters .section-copy p { color: rgba(239,237,226,.63); }
+    .encounter-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 6vw; align-items: center; }
+    .constellation { width: 100%; max-width: 780px; justify-self: end; }
+    .constellation svg { width: 100%; overflow: visible; }
+    .constellation-line { fill: none; stroke: rgba(230,231,215,.3); stroke-width: .8; }
+    .constellation-node { fill: #e5d9bd; opacity: .9; filter: drop-shadow(0 0 8px rgba(233,220,187,.55)); }
+    .constellation-ring { fill: none; stroke: rgba(234,224,202,.32); stroke-width: .8; }
+    .constellation-orbit { transform-origin: 380px 260px; animation: orbit 90s linear infinite; }
+    .constellation-orbit.reverse { animation-direction: reverse; animation-duration: 72s; }
+    .leverage {
+      min-height: 850px; padding: 145px clamp(24px, 8vw, 130px) 155px;
+      background: #e3dfd5; display: grid; grid-template-columns: .8fr 1.2fr;
+      align-items: center; gap: 5vw;
+    }
+    .leverage-art { width: 100%; max-width: 800px; justify-self: end; }
+    .leverage-art svg { width: 100%; overflow: visible; }
+    .beam { transform-origin: 380px 270px; animation: balance 9s ease-in-out infinite; }
+    .seed { transform-origin: center; animation: seed 7s ease-in-out infinite; }
+    .branch { fill: none; stroke: #7f927f; stroke-width: 1.25; stroke-linecap: round; }
+    .seed-core { fill: #a6aa83; }
+    .sun-ray { stroke: rgba(183,154,103,.47); stroke-width: 1; }
+    .open-loop {
+      min-height: 740px; display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      gap: 5vw; padding: 135px clamp(24px, 8vw, 130px);
+      background: #d6d6cd;
+    }
+    .loop-art { width: 100%; max-width: 620px; }
+    .loop-art svg { width: 100%; overflow: visible; }
+    .loop-line { fill: none; stroke: #647b76; stroke-width: 1.1; stroke-linecap: round; }
+    .loop-gap { stroke: #bb9e6c; stroke-width: 2.4; stroke-linecap: round; }
+    .loop-glow { fill: rgba(187,158,108,.12); animation: pulse 4s ease-in-out infinite; }
+    .loop-spark { fill: #b99b69; filter: drop-shadow(0 0 6px rgba(185,155,105,.7)); }
+    .winter {
+      min-height: 880px; color: #e7e8e3; background: #101a21; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 100px clamp(24px, 8vw, 130px) 40px; isolation: isolate;
+    }
+    .winter::before {
+      content: ""; position: absolute; inset: 0; z-index: -2;
+      background:
+        radial-gradient(ellipse at 50% 58%, rgba(126,159,166,.16), transparent 36%),
+        linear-gradient(180deg, #101a21 0%, #19272d 63%, #27363a 100%);
+    }
+    #snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    .winter-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .winter .section-index { color: rgba(228,231,224,.48); }
+    .winter h2 { color: #eff0e9; font-size: clamp(48px, 7vw, 100px); }
+    .winter-copy { position: relative; z-index: 2; text-align: center; margin: auto 0; }
+    .winter-copy .moon {
+      width: 88px; height: 88px; margin: 0 auto 50px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f4eee0 0%, #b9c2b9 62%, #768a8b 100%);
+      box-shadow: 0 0 70px rgba(194,210,203,.17), 0 0 180px rgba(154,181,180,.11);
+      animation: moonrise 12s ease-in-out infinite alternate;
+    }
+    .winter-copy p { margin: 0; color: rgba(231,233,225,.68); font: italic 19px/1.7 var(--serif); }
+    .winter-copy .final-line { margin-top: 16px; color: #d8c39c; font: 400 clamp(32px, 4.6vw, 62px)/1.1 var(--serif); }
+    .horizon {
+      position: absolute; left: -10%; right: -10%; bottom: 0; height: 28%;
+      background: linear-gradient(180deg, transparent, rgba(6,13,18,.65));
+      clip-path: polygon(0 64%, 9% 48%, 20% 56%, 30% 33%, 41% 58%, 51% 42%, 63% 62%, 75% 35%, 86% 55%, 100% 40%, 100% 100%, 0 100%);
+      z-index: -1;
+    }
+    .footer {
+      position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center;
+      padding-top: 22px; border-top: 1px solid rgba(234,235,225,.15);
+      color: rgba(228,230,220,.43); font-size: 8px; letter-spacing: .22em; text-transform: uppercase;
+    }
+    .footer .closing { color: rgba(224,207,173,.72); font: italic 14px var(--serif); letter-spacing: .04em; text-transform: none; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1.15s ease, transform 1.15s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .12s; } .delay-2 { transition-delay: .24s; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100% { opacity: .5; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+    @keyframes halo { 0% { opacity: .65; transform: scale(.6); } 90%,100% { opacity: 0; transform: scale(2.5); } }
+    @keyframes scan { 0% { transform: translateX(-18px); } 70%,100% { transform: translateX(36px); } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes balance { 0%,100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+    @keyframes seed { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.035); } }
+    @keyframes moonrise { from { transform: translateY(8px); box-shadow: 0 0 55px rgba(194,210,203,.12); } to { transform: translateY(-12px); box-shadow: 0 0 100px rgba(194,210,203,.24); } }
+    @media (max-width: 800px) {
+      .topbar { padding: 20px 22px; }
+      .topbar nav { gap: 16px; font-size: 8px; }
+      .hero { min-height: 850px; }
+      .hero-inner { padding: 120px 25px 105px; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+      .hero-copy { margin-top: 26px; }
+      h1 { font-size: clamp(67px, 14vw, 105px); }
+      .hero-sub { margin: 28px 0 0 7px; font-size: 15px; }
+      .chapter { margin: 27px 0 0 7px; }
+      .hero-art { width: min(88vw, 430px); margin: -5px auto -40px; }
+      .scroll-cue { bottom: 24px; }
+      .side-note { right: 17px; bottom: 25px; }
+      .passage, .leverage, .open-loop { grid-template-columns: 1fr; gap: 42px; padding: 105px 27px; min-height: auto; }
+      .route-art, .leverage-art, .loop-art { width: 100%; }
+      .route-art { margin-top: 15px; }
+      .encounters { padding: 105px 27px; min-height: auto; }
+      .encounter-layout { grid-template-columns: 1fr; gap: 30px; }
+      .constellation { margin-top: 20px; }
+      .winter { min-height: 760px; padding: 80px 26px 28px; }
+      .winter-top { display: block; }
+      .winter-copy .moon { width: 70px; height: 70px; margin-bottom: 38px; }
+      .winter-copy p { font-size: 16px; }
+      .footer { font-size: 7px; }
+    }
+    @media (max-width: 420px) {
+      .topbar nav { gap: 11px; letter-spacing: .12em; }
+      .topbar-mark { gap: 7px; }
+      .mark { width: 19px; height: 19px; }
+      .topbar { font-size: 8px; }
+      h1 { font-size: 64px; }
+      .chapter { letter-spacing: .16em; }
+      .footer .closing { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="topbar-mark" href="#top" aria-label="Back to top"><span class="mark">✳</span><span>Field Notes</span></a>
+    <nav aria-label="Page navigation">
+      <a href="#passage">Passage</a>
+      <a href="#leverage">Growth</a>
+      <a href="#winter">Return</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="main-title">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="hero-grain"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">A quiet field note</div>
+          <h1 id="main-title"><span>The World</span><span>&amp; Me</span></h1>
+          <p class="hero-sub">A study in motion,<br>encounters, and becoming.</p>
+          <div class="chapter">Chapter I&nbsp; · &nbsp;2025—2026</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 600 600" role="img">
+            <defs>
+              <radialGradient id="core" cx="35%" cy="28%" r="72%">
+                <stop offset="0" stop-color="#f5f0e5"/>
+                <stop offset=".45" stop-color="#c4c7b8"/>
+                <stop offset="1" stop-color="#899e98"/>
+              </radialGradient>
+              <radialGradient id="mist">
+                <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="300" cy="300" r="250" fill="url(#mist)" opacity=".55"/>
+            <g class="hero-orbit">
+              <ellipse class="orbit" cx="300" cy="300" rx="236" ry="97" transform="rotate(-34 300 300)"/>
+              <ellipse class="orbit orbit-dash" cx="300" cy="300" rx="255" ry="143" transform="rotate(34 300 300)"/>
+              <ellipse class="orbit orbit-strong" cx="300" cy="300" rx="200" ry="200" transform="rotate(63 300 300)"/>
+              <circle class="orbit-point" cx="84" cy="204" r="4"/>
+              <circle class="orbit-small" cx="497" cy="380" r="5"/>
+              <circle class="orbit-point pulse" cx="467" cy="122" r="3"/>
+            </g>
+            <g class="hero-orbit reverse">
+              <ellipse class="orbit" cx="300" cy="300" rx="165" ry="244" transform="rotate(24 300 300)"/>
+              <ellipse class="orbit orbit-dash" cx="300" cy="300" rx="276" ry="68" transform="rotate(-16 300 300)"/>
+              <circle class="orbit-small" cx="300" cy="58" r="4"/>
+              <circle class="orbit-point" cx="173" cy="487" r="3.5"/>
+            </g>
+            <circle class="orb-core" cx="300" cy="300" r="75"/>
+            <circle cx="274" cy="274" r="12" fill="#fff" opacity=".27"/>
+            <path d="M300 202 V230 M300 370 V398 M202 300 H230 M370 300 H398" class="orbit-line"/>
+            <circle cx="300" cy="300" r="112" class="orbit orbit-dash"/>
+            <circle cx="300" cy="300" r="4" fill="#ede6d8"/>
+          </svg>
+        </div>
+      </div>
+      <div class="scroll-cue"><i></i><span>Scroll to drift</span></div>
+      <div class="side-note">the shape of a beginning</div>
+    </section>
+
+    <section class="passage" id="passage">
+      <div class="section-copy reveal">
+        <div class="section-index"><span>01</span> / Passage</div>
+        <h2>Many places.<br>One moving line.</h2>
+        <p>Every departure leaves a trace; every return changes the map.</p>
+      </div>
+      <div class="route-art reveal delay-1">
+        <svg viewBox="0 0 780 480" role="img" aria-label="An abstract journey represented by seven connected points">
+          <defs>
+            <linearGradient id="routeGlow" x1="0" x2="1">
+              <stop offset="0" stop-color="#b7a17a" stop-opacity=".15"/>
+              <stop offset=".48" stop-color="#718b80"/>
+              <stop offset="1" stop-color="#b7a17a" stop-opacity=".55"/>
+            </linearGradient>
+          </defs>
+          <path class="route-path draw" stroke="url(#routeGlow)" d="M56 325 C95 282 112 169 205 184 S297 330 365 270 S446 110 520 151 S617 325 692 245"/>
+          <path class="route-path" d="M56 325 C145 390 248 385 365 270 S574 65 692 245" opacity=".38"/>
+          <g>
+            <circle class="route-node" cx="56" cy="325" r="7"/><circle class="route-halo" cx="56" cy="325" r="9"/>
+            <circle class="route-node" cx="205" cy="184" r="6"/>
+            <circle class="route-node hot" cx="365" cy="270" r="7"/><circle class="route-halo" cx="365" cy="270" r="9" style="animation-delay:1s"/>
+            <circle class="route-node" cx="520" cy="151" r="6"/>
+            <circle class="route-node" cx="692" cy="245" r="7"/>
+            <circle class="route-node" cx="126" cy="365" r="3" opacity=".5"/>
+            <circle class="route-node" cx="603" cy="315" r="3" opacity=".5"/>
+          </g>
+          <g fill="#87918a" opacity=".55">
+            <circle cx="85" cy="95" r="1.5"/><circle cx="273" cy="79" r="1.5"/><circle cx="442" cy="402" r="1.5"/><circle cx="742" cy="103" r="1.5"/>
+          </g>
+          <path d="M55 352 L55 382 M692 272 L692 302" stroke="#9b9d92" stroke-width=".7" stroke-dasharray="2 4"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="encounters">
+      <div class="encounter-layout">
+        <div class="section-copy reveal">
+          <div class="section-index"><span>02</span> / Encounters</div>
+          <h2>Strangers<br>become stars.</h2>
+          <p>Brief crossings. Different gravities. A larger sky.</p>
+        </div>
+        <div class="constellation reveal delay-1">
+          <svg viewBox="0 0 760 520" role="img" aria-label="A constellation of distinct lights connected by delicate lines">
+            <g class="constellation-orbit">
+              <ellipse class="constellation-ring" cx="380" cy="260" rx="290" ry="112" transform="rotate(-20 380 260)"/>
+              <ellipse class="constellation-ring" cx="380" cy="260" rx="230" ry="188" transform="rotate(35 380 260)"/>
+              <ellipse class="constellation-ring" cx="380" cy="260" rx="150" ry="242" transform="rotate(-45 380 260)"/>
+            </g>
+            <g class="constellation-orbit reverse">
+              <path class="constellation-line" d="M92 340 L194 128 L335 232 L475 95 L650 255 L530 401 L335 232 L166 420 L92 340"/>
+              <path class="constellation-line" d="M194 128 L530 401 M475 95 L166 420 M92 340 L650 255"/>
+            </g>
+            <g>
+              <circle class="constellation-node" cx="92" cy="340" r="4"/><circle class="constellation-ring" cx="92" cy="340" r="14"/>
+              <circle class="constellation-node" cx="194" cy="128" r="6"/><circle class="constellation-ring" cx="194" cy="128" r="23"/>
+              <circle class="constellation-node" cx="335" cy="232" r="8"/><circle class="constellation-ring" cx="335" cy="232" r="32"/>
+              <circle class="constellation-node" cx="475" cy="95" r="4.5"/><circle class="constellation-ring" cx="475" cy="95" r="18"/>
+              <circle class="constellation-node" cx="650" cy="255" r="6"/><circle class="constellation-ring" cx="650" cy="255" r="22"/>
+              <circle class="constellation-node" cx="530" cy="401" r="3.5"/><circle class="constellation-ring" cx="530" cy="401" r="16"/>
+              <circle class="constellation-node" cx="166" cy="420" r="5"/><circle class="constellation-ring" cx="166" cy="420" r="21"/>
+            </g>
+            <g fill="#f4e6c9" opacity=".6">
+              <circle cx="275" cy="72" r="1.5"/><circle cx="580" cy="140" r="1.2"/><circle cx="390" cy="450" r="1.4"/><circle cx="710" cy="370" r="1.1"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="leverage" id="leverage">
+      <div class="section-copy reveal">
+        <div class="section-index"><span>03</span> / Leverage</div>
+        <h2>Small forces.<br>Long shadows.</h2>
+        <p>A seed, a tool, a patient season. What grows is more than what was held.</p>
+      </div>
+      <div class="leverage-art reveal delay-1">
+        <svg viewBox="0 0 800 560" role="img" aria-label="A seed and a lever transform into a branching, growing form">
+          <defs>
+            <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c5b28c"/><stop offset="1" stop-color="#73877b"/>
+            </linearGradient>
+            <radialGradient id="seedGrad">
+              <stop offset="0" stop-color="#d4c398"/><stop offset="1" stop-color="#8d9a7a"/>
+            </radialGradient>
+          </defs>
+          <g opacity=".55">
+            <circle cx="580" cy="185" r="108" fill="none" stroke="#c1ad82" stroke-width=".7" stroke-dasharray="2 7"/>
+            <circle cx="580" cy="185" r="76" fill="none" stroke="#c1ad82" stroke-width=".7"/>
+            <circle cx="580" cy="185" r="4" fill="#c1ad82"/>
+            <path class="sun-ray" d="M580 42 V20 M580 350 V328 M437 185 H415 M745 185 H723 M479 84 L464 69 M696 301 L681 286 M681 84 L696 69 M464 301 L479 286"/>
+          </g>
+          <g class="beam">
+            <path d="M150 360 L636 210" stroke="url(#beamGrad)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M378 289 L326 386 L431 386 Z" fill="#a7a38e" opacity=".72"/>
+            <circle cx="378" cy="289" r="8" fill="#c2a775"/>
+            <circle cx="378" cy="289" r="18" fill="none" stroke="#b9a47c" stroke-width=".8"/>
+          </g>
+          <g class="seed">
+            <ellipse cx="147" cy="360" rx="20" ry="12" fill="url(#seedGrad)" transform="rotate(-32 147 360)"/>
+            <path class="branch" d="M147 360 C136 327 143 302 166 281 C183 265 193 247 190 224"/>
+            <path class="branch" d="M158 321 C129 308 113 288 110 264 C133 265 154 281 158 321"/>
+            <path class="branch" d="M169 282 C188 277 208 261 214 241 C193 238 178 250 169 282"/>
+            <path class="branch" d="M188 244 C170 220 169 196 184 177 C202 194 205 220 188 244"/>
+            <path class="branch" d="M147 360 C126 380 116 398 117 420"/>
+            <ellipse class="seed-core" cx="134" cy="348" rx="6" ry="3" transform="rotate(-32 134 348)"/>
+          </g>
+          <g fill="none" stroke="#9aa390" stroke-width=".75" opacity=".55">
+            <path d="M92 454 C172 430 237 451 290 426 S397 399 470 416"/>
+            <path d="M86 474 C183 454 246 478 318 450"/>
+            <path d="M520 429 C590 411 643 429 713 400"/>
+          </g>
+          <g fill="#a2a48d">
+            <circle cx="234" cy="119" r="2"/><circle cx="293" cy="86" r="1.5"/><circle cx="703" cy="110" r="2"/><circle cx="735" cy="305" r="1.5"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="open-loop">
+      <div class="loop-art reveal">
+        <svg viewBox="0 0 620 520" role="img" aria-label="An almost-closed circle with a small opening and a point of light">
+          <defs>
+            <linearGradient id="loopGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9aab9e"/><stop offset=".6" stop-color="#607b75"/><stop offset="1" stop-color="#b79b6d"/>
+            </linearGradient>
+          </defs>
+          <circle class="loop-glow" cx="310" cy="260" r="185"/>
+          <path class="loop-line" stroke="url(#loopGrad)" d="M470 118 A202 202 0 1 0 486 348" stroke-dasharray="2 1"/>
+          <path class="loop-line" d="M486 348 Q500 365 512 382" opacity=".35"/>
+          <path class="loop-gap" d="M468 118 Q482 103 493 91"/>
+          <circle class="loop-spark" cx="480" cy="105" r="5"/>
+          <circle cx="480" cy="105" r="18" fill="none" stroke="#b99d6d" opacity=".4" stroke-width=".8"/>
+          <g stroke="#84988b" stroke-width=".7" fill="none" opacity=".6">
+            <path d="M310 58 V30 M310 490 V462 M108 260 H80 M540 260 H512"/>
+            <path d="M167 117 L148 98 M453 403 L472 422 M167 403 L148 422"/>
+          </g>
+          <g fill="#9ca795">
+            <circle cx="310" cy="58" r="2"/><circle cx="108" cy="260" r="2"/><circle cx="310" cy="462" r="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="section-copy reveal delay-1">
+        <div class="section-index"><span>04</span> / The open loop</div>
+        <h2>Not finished.<br>Still becoming.</h2>
+        <p>Some circles remain open so that something new can enter.</p>
+      </div>
+    </section>
+
+    <section class="winter" id="winter">
+      <canvas id="snow" aria-hidden="true"></canvas>
+      <div class="grain"></div>
+      <div class="winter-top">
+        <div>
+          <div class="section-index"><span>05</span> / Winter light</div>
+          <h2>Between silence<br>and dawn.</h2>
+        </div>
+      </div>
+      <div class="winter-copy reveal">
+        <div class="moon" aria-hidden="true"></div>
+        <p>Bonne nuit, old year.</p>
+        <div class="final-line">The world opens.</div>
+      </div>
+      <div class="horizon"></div>
+      <footer class="footer">
+        <span>End of chapter one</span>
+        <span class="closing">Let the next light find its way.</span>
+        <span>◦ &nbsp; 2027</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const progress = document.querySelector(".progress");
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const value = max > 0 ? (window.scrollY / max) * 100 : 0;
+        document.documentElement.style.setProperty("--progress", value.toFixed(2));
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16 });
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add("is-visible"));
+      }
+
+      const hero = document.querySelector(".hero");
+      const art = document.querySelector(".hero-art");
+      if (!reduceMotion && window.matchMedia("(pointer:fine)").matches) {
+        hero.addEventListener("pointermove", event => {
+          const rect = hero.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          art.style.setProperty("--mx", (x * 12).toFixed(1) + "px");
+          art.style.setProperty("--my", (y * 12).toFixed(1) + "px");
+        });
+        hero.addEventListener("pointerleave", () => {
+          art.style.setProperty("--mx", "0px");
+          art.style.setProperty("--my", "0px");
+        });
+      }
+
+      function makeParticles(canvas, amount, color, drift) {
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        let width = 0, height = 0, particles = [];
+        const resize = () => {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = rect.width; height = rect.height;
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          particles = Array.from({ length: amount }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.35 + .25,
+            a: Math.random() * .5 + .15,
+            s: Math.random() * drift + .12,
+            phase: Math.random() * Math.PI * 2
+          }));
+        };
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+        let frame = 0;
+        const draw = () => {
+          ctx.clearRect(0, 0, width, height);
+          particles.forEach(p => {
+            p.phase += .008;
+            if (!reduceMotion) p.y += p.s;
+            if (p.y > height + 3) { p.y = -3; p.x = Math.random() * width; }
+            ctx.beginPath();
+            ctx.fillStyle = color.replace("ALPHA", (p.a * (.7 + Math.sin(p.phase) * .22)).toFixed(3));
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          if (!reduceMotion) frame = requestAnimationFrame(draw);
+        };
+        draw();
+        if (reduceMotion) cancelAnimationFrame(frame);
+      }
+      makeParticles(document.getElementById("sky"), 88, "rgba(95,111,105,ALPHA)", .22);
+      makeParticles(document.getElementById("snow"), 105, "rgba(228,235,234,ALPHA)", .55);
+    })();
+  </script>
+</body>
+</html>
