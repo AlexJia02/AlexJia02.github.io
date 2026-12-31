@@ -1,32 +1,32 @@
-# The World & Me — Chapter I
+# The World & Me
 
-A visual meditation on light, movement, encounters, and becoming.
+A two-scene interactive experience: a quiet opening with an anonymous classical figure and seven spectral lights, followed by a detailed, manually navigable 3D Earth.
 
-## Current edition
+## Current page
 
-The experience begins with a silent, full-screen threshold: a solitary, anonymous figure surrounded by seven spectral lights. Their movement combines elliptical and epicyclic motion with incommensurate frequencies, creating paths that appear spontaneous without becoming chaotic. Clicking anywhere opens the main world through a spreading light veil.
+- Click anywhere in the opening scene to reveal the globe through a radial light transition.
+- Seven spectral orbs follow layered, quasi-periodic paths around the figure.
+- The Earth is rendered as a perspective WebGL sphere rather than a scaled flat image.
+- Drag to rotate; scroll or use the unframed plus/minus controls to move the camera closer to or farther from the surface.
+- Select a numbered marker to move the camera toward that geographic point.
+- The Earth texture is generated locally from simplified Natural Earth 1:10m land, international boundary, and major-river geometries. No third-party map tile service is used.
 
-The main page contains:
+## Privacy and design
 
-- A minimal, mathematically projected globe. Drag to rotate, scroll or use the controls to zoom, pause, resume, and reset. Seven geographic traces are marked with numbers only; place names are not printed in the interface.
-- Five expandable organizational archetypes: workshop, exchange, framework, confluence, and civic field.
-- An interactive scale-of-influence control.
-- A small selection of Western and Eastern source texts: Genesis 1:3 (King James Version), Zhuangzi, and Wang Wei.
+The public page contains no biography, private names, email addresses, direct personal details, provisional brand name, analytics, tracking scripts, remote fonts, cards, or content sections beyond the opening and Earth.
 
-## Visual language
+## Archived pages
 
-Western mythic grandeur and the sublime are treated through a classical draped figure, monumental space, celestial geometry, and spectral light. Eastern aesthetic restraint appears through negative space, quiet movement, mist, and landscape-inspired forms.
+- `archive/chapter-i/`: original visual edition.
+- `archive/globe-study/`: earlier globe-centered edition.
+- `archive/earth-and-light/`: previous full experience before this minimal redesign.
 
-The page is dependency-free: no remote fonts, image services, trackers, analytics, or third-party JavaScript libraries.
+## Geographic data
 
-## Archives
-
-The preceding globe-centered edition is preserved in `archive/globe-study/`.
-
-The original first visual edition is preserved in `archive/chapter-i/`.
+Natural Earth 1:10m vector data (land, land boundary lines, and river/lake centerlines) is public-domain map data. The geometries are simplified and encoded for efficient local rendering.
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` deploys the repository root on pushes to `main`.
+The repository deploys its root directory with GitHub Actions.
 
-Public URL: `https://alexjia02.github.io`
+Public URL: https://alexjia02.github.io
