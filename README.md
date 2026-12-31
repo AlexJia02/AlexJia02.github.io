@@ -1,32 +1,31 @@
-# The World & Me
+# The World & Me — Chapter I
 
-A two-scene interactive experience: a quiet opening with an anonymous classical figure and seven spectral lights, followed by a detailed, manually navigable 3D Earth.
+The current site contains only two connected scenes:
 
-## Current page
+1. **The threshold** — a silent classical figure surrounded by seven spectral lights. Their paths combine elliptical motion and incommensurate oscillations. A click opens the world through a spreading light reveal.
+2. **The Earth** — a minimal 3D globe with geographic texture, country boundary overlay, seven numbered location markers, drag rotation, automatic drift, and camera-distance zoom.
 
-- Click anywhere in the opening scene to reveal the globe through a radial light transition.
-- Seven spectral orbs follow layered, quasi-periodic paths around an inline vector sculpture.
-- The Earth is rendered as a perspective WebGL sphere rather than a scaled flat image.
-- Drag to rotate; scroll or use the unframed plus/minus controls to move the camera closer to or farther from the surface.
-- Select a numbered marker to move the camera toward that geographic point.
-- The Earth texture is generated locally from simplified Natural Earth 1:10m land, international boundary, and major-river geometries. No third-party map tile service is used.
+There are no biography sections, cards, articles, organization descriptions, or other content sections in the current edition.
 
-## Privacy and design
+## Interaction
 
-The public page contains no biography, private names, email addresses, direct personal details, provisional brand name, analytics, tracking scripts, remote fonts, cards, or content sections beyond the opening and Earth.
+- Click anywhere in the opening scene to enter.
+- Drag the globe to rotate it.
+- Scroll or use the subtle controls to approach or retreat.
+- Select one of the seven numbered markers.
+- Pause or resume the slow orbital drift.
+- Reset to the initial view.
 
-## Archived pages
+The globe uses Three.js, a Blue Marble texture, and a 50m world-atlas country-boundary overlay. These resources are loaded from public CDNs at runtime.
 
-- `archive/chapter-i/`: original visual edition.
-- `archive/globe-study/`: earlier globe-centered edition.
-- `archive/earth-and-light/`: previous full experience before this minimal redesign.
+## Archives
 
-## Geographic data
+- `archive/chapter-i/`: first visual edition.
+- `archive/globe-study/`: previous globe-centered edition.
+- `archive/light-threshold/`: previous light-threshold prototype.
 
-Natural Earth 1:10m vector data (land, land boundary lines, and river/lake centerlines) is public-domain map data. The geometries are simplified and encoded for efficient local rendering.
+## Deployment
 
-## GitHub Pages
-
-The repository deploys its root directory with GitHub Actions.
+GitHub Pages deploys the repository root through the workflow in `.github/workflows/pages.yml`.
 
 Public URL: https://alexjia02.github.io
