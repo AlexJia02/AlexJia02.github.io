@@ -528,6 +528,8 @@ button{font:inherit;color:inherit}
  function resizeEarth(){
   dpr=dprNow();canvasW=window.innerWidth;canvasH=window.innerHeight;
   earthCanvas.width=Math.round(canvasW*dpr);earthCanvas.height=Math.round(canvasH*dpr);
+  spaceCanvas.width=Math.round(canvasW*dpr);spaceCanvas.height=Math.round(canvasH*dpr);
+  spaceCtx.setTransform(dpr,0,0,dpr,0,0);
   markerCanvas.width=Math.round(canvasW*dpr);markerCanvas.height=Math.round(canvasH*dpr);
   markerCanvas.style.width=canvasW+"px";markerCanvas.style.height=canvasH+"px";
   markerCtx.setTransform(dpr,0,0,dpr,0,0);if(gl)gl.viewport(0,0,earthCanvas.width,earthCanvas.height);
