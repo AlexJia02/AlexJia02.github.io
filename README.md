@@ -1,2 +1,3 @@
-# AlexJia02.github.io
-Personal Website
+# Repository
+
+Website source and GitHub Pages deployment have been removed.
