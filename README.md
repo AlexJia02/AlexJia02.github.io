@@ -5,7 +5,7 @@ A two-scene interactive experience: a quiet opening with an anonymous classical 
 ## Current page
 
 - Click anywhere in the opening scene to reveal the globe through a radial light transition.
-- Seven spectral orbs follow layered, quasi-periodic paths around the figure.
+- Seven spectral orbs follow layered, quasi-periodic paths around an inline vector sculpture.
 - The Earth is rendered as a perspective WebGL sphere rather than a scaled flat image.
 - Drag to rotate; scroll or use the unframed plus/minus controls to move the camera closer to or farther from the surface.
 - Select a numbered marker to move the camera toward that geographic point.
