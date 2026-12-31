@@ -1,52 +1,32 @@
 # The World & Me — Chapter I
 
-A visual field note on movement, encounters, structures, leverage, unfinished work, and becoming.
+A visual meditation on light, movement, encounters, and becoming.
 
 ## Current edition
 
-The landing experience features a hand-rendered interactive globe with seven numbered geographic traces. Drag to rotate the sphere, use the wheel or the controls to zoom, select a point to reveal its abstract title, or pause the slow rotation.
+The experience begins with a silent, full-screen threshold: a solitary, anonymous figure surrounded by seven spectral lights. Their movement combines elliptical and epicyclic motion with incommensurate frequencies, creating paths that appear spontaneous without becoming chaotic. Clicking anywhere opens the main world through a spreading light veil.
 
-The seven markers use geographic coordinates for the seven places reflected in the source experience, but the public interface does not show city names. Nearby southern markers are fanned out slightly with leader lines for visual clarity.
+The main page contains:
 
-Below the globe, five abstract forms represent recurring types of organization:
+- A minimal, mathematically projected globe. Drag to rotate, scroll or use the controls to zoom, pause, resume, and reset. Seven geographic traces are marked with numbers only; place names are not printed in the interface.
+- Five expandable organizational archetypes: workshop, exchange, framework, confluence, and civic field.
+- An interactive scale-of-influence control.
+- A small selection of Western and Eastern source texts: Genesis 1:3 (King James Version), Zhuangzi, and Wang Wei.
 
-1. The Workshop
-2. The Exchange
-3. The Framework
-4. The Confluence
-5. The Civic Field
+## Visual language
 
-These are presented as a collective visual taxonomy; no individual is publicly assigned to a specific person, organization, or city.
+Western mythic grandeur and the sublime are treated through a classical draped figure, monumental space, celestial geometry, and spectral light. Eastern aesthetic restraint appears through negative space, quiet movement, mist, and landscape-inspired forms.
 
-## Design and privacy
+The page is dependency-free: no remote fonts, image services, trackers, analytics, or third-party JavaScript libraries.
 
-- Personal experiences are translated into visual metaphors rather than published as a biography.
-- No real names, email addresses, private correspondence, employers, account identifiers, or direct personal details are included.
-- No provisional brand name is used.
-- The globe is rendered locally with Canvas and spherical-coordinate projection; it does not rely on a remote map tile, external image, or 3D service.
-- The site has no analytics, trackers, third-party images, remote fonts, or runtime package dependencies.
-- The visual language retains the paper-like palette, muted sage, antique gold, quiet typography, winter atmosphere, and the themes “Beauty & Sublime” and “神韵与意境”.
+## Archives
 
-## Archived edition
+The preceding globe-centered edition is preserved in `archive/globe-study/`.
 
-The previous visual version is preserved at:
-
-`archive/chapter-i/index.html`
-
-It can be viewed at:
-
-`https://alexjia02.github.io/archive/chapter-i/`
-
-## Local preview
-
-Open `index.html` in a browser.
+The original first visual edition is preserved in `archive/chapter-i/`.
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` deploys the repository root whenever a commit is pushed to `main`.
+The workflow in `.github/workflows/pages.yml` deploys the repository root on pushes to `main`.
 
-In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The public site is:
-
-`https://alexjia02.github.io`
-
-A custom domain is intentionally not configured.
+Public URL: `https://alexjia02.github.io`

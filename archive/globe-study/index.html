@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e6df">
+  <meta name="description" content="Seven traces across one world. A quiet study of encounters, structures, leverage, and becoming.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The World & Me — Chapter I">
+  <meta property="og:description" content="Seven traces across one world. A quiet study of encounters, structures, leverage, and becoming.">
+  <title>The World & Me — Chapter I</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <style>
+    :root {
+      --paper: #e9e6df; --paper-deep: #d8d5cd; --ink: #20231f; --muted: #77796f;
+      --line: rgba(32,35,31,.18); --gold: #b69a68; --sage: #8ca49b;
+      --night: #101a21; --night-soft: #1b2a31; --pale: #e7e8e1;
+      --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif; --progress: 0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--paper); }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    ::selection { color: var(--paper); background: #657d82; }
+    .progress { position: fixed; z-index: 30; inset: 0 auto auto 0; height: 2px; width: calc(var(--progress) * 1%); background: var(--gold); }
+    .topbar { position: fixed; z-index: 25; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 24px clamp(22px,5vw,76px); color: rgba(32,35,31,.78); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; mix-blend-mode: normal; transition: color .4s ease; }
+    .topbar.on-dark { color: rgba(235,237,229,.75); }
+    .topbar-mark { display: flex; align-items: center; gap: 10px; }
+    .mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid currentColor; border-radius: 50%; font: 11px var(--serif); letter-spacing: 0; }
+    .topbar nav { display: flex; gap: clamp(18px,3vw,42px); }
+    .topbar nav a { position: relative; padding: 7px 0; }
+    .topbar nav a::after { content: ""; position: absolute; left: 0; bottom: 1px; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s ease; }
+    .topbar nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .eyebrow, .section-index { color: var(--muted); font-size: 9px; font-weight: 500; letter-spacing: .27em; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 13px; margin-bottom: 30px; }
+    .eyebrow::before { content: ""; width: 27px; height: 1px; background: var(--gold); }
+    h1 { max-width: 690px; margin: 0; font: 400 clamp(62px,8.7vw,132px)/.86 var(--serif); letter-spacing: -.075em; }
+    h1 span { display: block; }
+    h1 span:last-child { margin-left: clamp(34px,7vw,100px); font-style: italic; }
+    h2 { margin: 0; font: 400 clamp(42px,5.3vw,76px)/.98 var(--serif); letter-spacing: -.055em; }
+    .hero { position: relative; min-height: max(760px,100svh); overflow: hidden; isolation: isolate; display: flex; align-items: center; background: radial-gradient(ellipse at 77% 48%, rgba(255,255,255,.68), transparent 42%), linear-gradient(135deg,#efede7 0%,#e7e4dc 57%,#d7dbd5 100%); }
+    .hero::after { content:""; position:absolute; inset:0; z-index:-1; opacity:.12; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E"); mix-blend-mode:multiply; }
+    .hero-copy { position: relative; z-index: 3; width: min(1280px,100%); margin: 0 auto; padding: 140px clamp(24px,8vw,130px) 100px; pointer-events:none; }
+    .hero-copy-inner { max-width: 580px; }
+    .hero-sub { margin: 36px 0 0 clamp(0px,7vw,100px); color: #66695f; font: italic 17px/1.65 var(--serif); letter-spacing: .015em; }
+    .chapter { margin: 44px 0 0 clamp(0px,7vw,100px); display:flex; align-items:center; gap:15px; color:#85877d; font-size:8px; letter-spacing:.24em; text-transform:uppercase; }
+    .chapter::before { content:""; width:35px; height:1px; background:var(--line); }
+    .hero-sphere-wrap { position:absolute; z-index:1; right:-1%; top:0; width:70%; height:100%; min-height:760px; pointer-events:none; }
+    #earthCanvas { display:block; width:100%; height:100%; pointer-events:auto; cursor:grab; touch-action:none; }
+    #earthCanvas:active { cursor:grabbing; }
+    .hero-orbit-note { position:absolute; right:7%; bottom:13%; color:rgba(64,79,75,.5); font:italic 12px var(--serif); letter-spacing:.14em; writing-mode:vertical-rl; pointer-events:none; }
+    .hero-stamp { position:absolute; left:clamp(24px,5vw,76px); bottom:36px; z-index:4; display:flex; align-items:center; gap:12px; color:#888a80; text-transform:uppercase; letter-spacing:.2em; font-size:8px; }
+    .hero-stamp i { width:32px; height:1px; background:#a6a69b; }
+    .sphere-hint { position:absolute; right:clamp(22px,5vw,76px); bottom:33px; z-index:5; color:rgba(57,74,70,.62); text-transform:uppercase; letter-spacing:.18em; font-size:8px; pointer-events:none; }
+    .globe-overlay { position:absolute; z-index:4; right:clamp(22px,5vw,76px); top:95px; display:flex; align-items:center; gap:18px; color:rgba(58,76,72,.58); font-size:8px; letter-spacing:.18em; text-transform:uppercase; pointer-events:none; }
+    .globe-overlay b { color:#9b835c; font:italic 14px var(--serif); letter-spacing:0; }
+    .globe-controls { position:absolute; z-index:8; right:clamp(22px,5vw,76px); bottom:67px; display:flex; gap:7px; pointer-events:auto; }
+    .globe-controls button { min-width:37px; height:34px; padding:0 12px; border:1px solid rgba(79,98,91,.28); border-radius:30px; background:rgba(239,237,229,.46); color:#5f706a; font-size:9px; letter-spacing:.08em; backdrop-filter:blur(8px); cursor:pointer; transition:background .25s,border-color .25s,transform .25s; }
+    .globe-controls button:hover { background:rgba(255,255,255,.8); border-color:rgba(79,98,91,.55); transform:translateY(-2px); }
+    .point-card { position:absolute; z-index:9; display:none; min-width:166px; padding:13px 16px; border:1px solid rgba(224,220,204,.3); background:rgba(18,31,36,.86); color:#e8e6dd; box-shadow:0 12px 45px rgba(10,20,22,.2); backdrop-filter:blur(14px); pointer-events:none; }
+    .point-card.visible { display:block; }
+    .point-card small { display:block; margin-bottom:6px; color:#bba278; font-size:8px; letter-spacing:.2em; text-transform:uppercase; }
+    .point-card strong { display:block; font:italic 16px var(--serif); font-weight:400; }
+    .point-card em { display:block; margin-top:5px; color:rgba(232,230,221,.52); font:normal 8px var(--sans); letter-spacing:.12em; text-transform:uppercase; }
+    .scroll-cue { position:absolute; z-index:4; left:clamp(24px,5vw,76px); bottom:33px; display:flex; align-items:center; gap:13px; color:#85877e; text-transform:uppercase; letter-spacing:.22em; font-size:8px; }
+    .scroll-cue i { position:relative; width:34px; height:1px; background:#a6a69b; overflow:hidden; }
+    .scroll-cue i::after { content:""; position:absolute; width:15px; height:1px; background:var(--gold); animation:scan 2.2s ease-in-out infinite; }
+    .forms { position:relative; padding:145px clamp(24px,8vw,130px) 150px; background:var(--paper); overflow:hidden; }
+    .forms-head { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; max-width:1280px; margin:0 auto 78px; }
+    .forms-head .section-copy { max-width:470px; }
+    .section-index { display:flex; align-items:center; gap:12px; margin-bottom:28px; }
+    .section-index span { color:var(--gold); }
+    .section-copy p { max-width:310px; margin:25px 0 0; color:#77796f; font:italic 16px/1.7 var(--serif); }
+    .forms-aside { max-width:210px; color:#8a8c82; font:italic 13px/1.6 var(--serif); text-align:right; }
+    .form-grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .form-card { position:relative; min-height:270px; padding:28px 22px 30px; border-right:1px solid var(--line); transition:background .35s ease,transform .35s ease; }
+    .form-card:first-child { border-left:1px solid var(--line); }
+    .form-card:hover { background:rgba(255,255,255,.35); transform:translateY(-5px); }
+    .form-card .number { color:#a7a69a; font-size:8px; letter-spacing:.2em; }
+    .form-symbol { width:75px; height:75px; margin:28px 0 30px; color:#788c82; }
+    .form-card h3 { margin:0; font:italic 21px/1.1 var(--serif); font-weight:400; color:#333b35; }
+    .form-card p { max-width:165px; margin:10px 0 0; color:#85877e; font-size:10px; line-height:1.6; letter-spacing:.015em; }
+    .forms-foot { max-width:1280px; margin:21px auto 0; display:flex; justify-content:space-between; color:#98998f; font-size:8px; letter-spacing:.18em; text-transform:uppercase; }
+    .passage { min-height:740px; padding:145px clamp(24px,8vw,130px); background:#daddd5; display:grid; grid-template-columns:.75fr 1.25fr; align-items:center; gap:8vw; overflow:hidden; }
+    .section-copy { max-width:390px; position:relative; z-index:2; }
+    .route-art { width:100%; max-width:780px; justify-self:end; }
+    .route-art svg { width:100%; display:block; overflow:visible; }
+    .route-path { fill:none; stroke:#87918b; stroke-width:1.15; stroke-dasharray:3 7; }
+    .route-path.draw { stroke-dasharray:1000; stroke-dashoffset:1000; }
+    .reveal.is-visible .route-path.draw { animation:draw 4.2s cubic-bezier(.2,.65,.2,1) forwards; }
+    .route-node { fill:#daddd5; stroke:#8b9a91; stroke-width:1.15; }
+    .route-node.hot { fill:#bba070; stroke:#bba070; }
+    .route-halo { fill:none; stroke:rgba(187,160,112,.42); stroke-width:1; transform-origin:center; animation:halo 4s ease-out infinite; }
+    .encounters { min-height:690px; padding:125px clamp(24px,8vw,130px); color:#e7e4dc; background:linear-gradient(120deg,#777e78 0%,#475a5d 52%,#25383e 100%); isolation:isolate; overflow:hidden; }
+    .encounters::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 51% 48%,rgba(248,244,233,.18),transparent 35%); }
+    .encounters .section-index { color:rgba(238,235,225,.55); }
+    .encounters h2 { color:#f0eee7; }
+    .encounters .section-copy p { color:rgba(239,237,226,.63); }
+    .encounter-layout { display:grid; grid-template-columns:.7fr 1.3fr; gap:6vw; align-items:center; max-width:1280px; margin:auto; }
+    .constellation { width:100%; max-width:780px; justify-self:end; }
+    .constellation svg { width:100%; overflow:visible; }
+    .constellation-line { fill:none; stroke:rgba(230,231,215,.3); stroke-width:.8; }
+    .constellation-node { fill:#e5d9bd; opacity:.9; filter:drop-shadow(0 0 8px rgba(233,220,187,.55)); }
+    .constellation-ring { fill:none; stroke:rgba(234,224,202,.32); stroke-width:.8; }
+    .constellation-orbit { transform-origin:380px 260px; animation:orbit 90s linear infinite; }
+    .constellation-orbit.reverse { animation-direction:reverse; animation-duration:72s; }
+    .leverage { min-height:820px; padding:140px clamp(24px,8vw,130px); background:#e3dfd5; display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:5vw; overflow:hidden; }
+    .leverage-art { width:100%; max-width:800px; justify-self:end; }
+    .leverage-art svg { width:100%; overflow:visible; }
+    .beam { transform-origin:380px 270px; animation:balance 9s ease-in-out infinite; }
+    .seed { transform-origin:center; animation:seed 7s ease-in-out infinite; }
+    .branch { fill:none; stroke:#7f927f; stroke-width:1.25; stroke-linecap:round; }
+    .seed-core { fill:#a6aa83; }
+    .sun-ray { stroke:rgba(183,154,103,.47); stroke-width:1; }
+    .open-loop { min-height:700px; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5vw; padding:125px clamp(24px,8vw,130px); background:#d6d6cd; overflow:hidden; }
+    .loop-art { width:100%; max-width:620px; }
+    .loop-art svg { width:100%; overflow:visible; }
+    .loop-line { fill:none; stroke:#647b76; stroke-width:1.1; stroke-linecap:round; }
+    .loop-gap { stroke:#bb9e6c; stroke-width:2.4; stroke-linecap:round; }
+    .loop-glow { fill:rgba(187,158,108,.12); animation:pulse 4s ease-in-out infinite; }
+    .loop-spark { fill:#b99b69; filter:drop-shadow(0 0 6px rgba(185,155,105,.7)); }
+    .winter { min-height:850px; color:#e7e8e3; background:#101a21; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:95px clamp(24px,8vw,130px) 36px; isolation:isolate; }
+    .winter::before { content:""; position:absolute; inset:0; z-index:-2; background:radial-gradient(ellipse at 50% 58%,rgba(126,159,166,.16),transparent 36%),linear-gradient(180deg,#101a21 0%,#19272d 63%,#27363a 100%); }
+    #snow { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+    .winter-top { display:flex; justify-content:space-between; align-items:flex-start; }
+    .winter .section-index { color:rgba(228,231,224,.48); }
+    .winter h2 { color:#eff0e9; font-size:clamp(48px,7vw,100px); }
+    .winter-copy { position:relative; z-index:2; text-align:center; margin:auto 0; }
+    .moon { width:88px; height:88px; margin:0 auto 50px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#f4eee0 0%,#b9c2b9 62%,#768a8b 100%); box-shadow:0 0 70px rgba(194,210,203,.17),0 0 180px rgba(154,181,180,.11); animation:moonrise 12s ease-in-out infinite alternate; }
+    .winter-copy p { margin:0; color:rgba(231,233,225,.68); font:italic 19px/1.7 var(--serif); }
+    .winter-copy .final-line { margin-top:16px; color:#d8c39c; font:400 clamp(32px,4.6vw,62px)/1.1 var(--serif); }
+    .horizon { position:absolute; left:-10%; right:-10%; bottom:0; height:28%; background:linear-gradient(180deg,transparent,rgba(6,13,18,.65)); clip-path:polygon(0 64%,9% 48%,20% 56%,30% 33%,41% 58%,51% 42%,63% 62%,75% 35%,86% 55%,100% 40%,100% 100%,0 100%); z-index:-1; }
+    .footer { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; padding-top:22px; border-top:1px solid rgba(234,235,225,.15); color:rgba(228,230,220,.43); font-size:8px; letter-spacing:.22em; text-transform:uppercase; }
+    .footer .closing { color:rgba(224,207,173,.72); font:italic 14px var(--serif); letter-spacing:.04em; text-transform:none; }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity 1.15s ease,transform 1.15s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity:1; transform:translateY(0); }
+    .delay-1 { transition-delay:.12s; } .delay-2 { transition-delay:.24s; }
+    @keyframes orbit { to { transform:rotate(360deg); } }
+    @keyframes pulse { 0%,100% { opacity:.5; transform:scale(.94); } 50% { opacity:1; transform:scale(1.06); } }
+    @keyframes halo { 0% { opacity:.65; transform:scale(.6); } 90%,100% { opacity:0; transform:scale(2.5); } }
+    @keyframes scan { 0% { transform:translateX(-18px); } 70%,100% { transform:translateX(36px); } }
+    @keyframes draw { to { stroke-dashoffset:0; } }
+    @keyframes balance { 0%,100% { transform:rotate(-1.4deg); } 50% { transform:rotate(1.4deg); } }
+    @keyframes seed { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-7px) scale(1.035); } }
+    @keyframes moonrise { from { transform:translateY(8px); box-shadow:0 0 55px rgba(194,210,203,.12); } to { transform:translateY(-12px); box-shadow:0 0 100px rgba(194,210,203,.24); } }
+    @media (max-width:1000px) {
+      .hero-sphere-wrap { width:78%; right:-14%; opacity:.94; }
+      .hero-copy { padding-left:6vw; }
+      .form-grid { grid-template-columns:repeat(3,1fr); }
+      .form-card:nth-child(4) { border-left:1px solid var(--line); }
+      .form-card:nth-child(n+4) { border-top:1px solid var(--line); }
+    }
+    @media (max-width:760px) {
+      .topbar { padding:19px 22px; }
+      .topbar nav { gap:14px; font-size:8px; }
+      .hero { min-height:900px; align-items:flex-start; }
+      .hero-copy { padding:125px 26px 0; }
+      .hero-copy-inner { max-width:100%; }
+      h1 { font-size:clamp(62px,14vw,98px); }
+      .hero-sub { margin:27px 0 0 7px; font-size:15px; }
+      .chapter { margin:26px 0 0 7px; }
+      .hero-sphere-wrap { width:115%; height:58%; min-height:0; top:auto; right:-7%; bottom:0; }
+      .hero-orbit-note { display:none; }
+      .globe-overlay { top:auto; right:25px; bottom:130px; font-size:7px; }
+      .globe-controls { right:24px; bottom:73px; }
+      .sphere-hint { display:none; }
+      .hero-stamp { bottom:28px; left:25px; }
+      .scroll-cue { display:none; }
+      .point-card { transform:translateX(-50%); }
+      .forms { padding:100px 25px 105px; }
+      .forms-head { display:block; margin-bottom:48px; }
+      .forms-aside { margin-top:26px; text-align:left; }
+      .form-grid { grid-template-columns:repeat(2,1fr); }
+      .form-card { min-height:230px; padding:23px 16px; }
+      .form-card:nth-child(odd) { border-left:1px solid var(--line); }
+      .form-card:nth-child(3) { border-top:1px solid var(--line); }
+      .form-card:nth-child(4) { border-top:1px solid var(--line); }
+      .form-card:nth-child(5) { border-top:1px solid var(--line); grid-column:1 / -1; min-height:205px; }
+      .form-symbol { width:62px; height:62px; margin:25px 0 23px; }
+      .forms-foot { font-size:7px; }
+      .passage,.leverage,.open-loop { grid-template-columns:1fr; gap:35px; padding:100px 27px; min-height:auto; }
+      .route-art,.leverage-art,.loop-art { width:100%; }
+      .encounters { padding:100px 27px; min-height:auto; }
+      .encounter-layout { grid-template-columns:1fr; gap:28px; }
+      .constellation { margin-top:8px; }
+      .winter { min-height:750px; padding:78px 26px 28px; }
+      .moon { width:70px; height:70px; margin-bottom:38px; }
+      .winter-copy p { font-size:16px; }
+    }
+    @media (max-width:420px) {
+      .topbar nav { gap:10px; letter-spacing:.12em; }
+      .topbar-mark { gap:7px; }
+      .topbar { font-size:8px; }
+      h1 { font-size:62px; }
+      .chapter { letter-spacing:.16em; }
+      .forms-foot { letter-spacing:.1em; }
+      .footer .closing { font-size:12px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="topbar" id="topbar">
+    <a class="topbar-mark" href="#top" aria-label="Back to top"><span class="mark">✳</span><span>Field Notes</span></a>
+    <nav aria-label="Page navigation">
+      <a href="#globe">The Globe</a><a href="#forms">Forms</a><a href="#leverage">Growth</a><a href="#winter">Return</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="globe" aria-labelledby="main-title">
+      <div class="hero-sphere-wrap" id="sphereWrap">
+        <canvas id="earthCanvas" aria-label="Interactive three-dimensional globe. Drag to rotate, use the mouse wheel or the plus and minus controls to zoom, and select a marker to explore its abstract trace."></canvas>
+        <div class="point-card" id="pointCard" aria-live="polite"><small id="pointNumber">Point 01</small><strong id="pointTitle">A place of making</strong><em id="pointMeta">A trace in the wider field</em></div>
+      </div>
+      <div class="hero-copy">
+        <div class="hero-copy-inner">
+          <div class="eyebrow">A quiet field note</div>
+          <h1 id="main-title"><span>The World</span><span>&amp; Me</span></h1>
+          <p class="hero-sub">Seven traces across one world.<br>A study in motion, encounters, and becoming.</p>
+          <div class="chapter">Chapter I&nbsp; · &nbsp;2025—2026</div>
+        </div>
+      </div>
+      <div class="globe-overlay"><b>07</b> traces <span>·</span> <b>05</b> forms</div>
+      <div class="globe-controls" aria-label="Globe controls">
+        <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+        <button type="button" id="zoomIn" aria-label="Zoom in">＋</button>
+        <button type="button" id="resetGlobe">Reset view</button>
+        <button type="button" id="pauseGlobe">Pause</button>
+      </div>
+      <div class="hero-stamp"><i></i><span>One planet · many perspectives</span></div>
+      <div class="sphere-hint">Drag to turn &nbsp;·&nbsp; Scroll to zoom</div>
+    </section>
+
+    <section class="forms" id="forms">
+      <div class="forms-head reveal">
+        <div class="section-copy">
+          <div class="section-index"><span>01</span> / Five forms</div>
+          <h2>Many kinds<br>of making.</h2>
+          <p>Different structures, different scales — each one revealing another way the world is held together.</p>
+        </div>
+        <div class="forms-aside">Five archetypes.<br>Seven encounters.<br><span style="display:inline-block;margin-top:12px;color:#a58c62;font-style:normal;font-size:9px;letter-spacing:.16em;text-transform:uppercase">Beauty &amp; Sublime</span><br><span style="color:#8a8c82;font-size:12px">神韵与意境</span></div>
+      </div>
+      <div class="form-grid reveal delay-1">
+        <article class="form-card">
+          <div class="number">FORM / 01</div>
+          <svg class="form-symbol" viewBox="0 0 80 80" aria-hidden="true"><path d="M9 63V35l18 10V31l18 12V20h15v43Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M18 55h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M47 20V10h9v10" fill="none" stroke="#b69a68" stroke-width="1.2"/><path d="M5 67h68" stroke="currentColor" stroke-width=".8" opacity=".45"/></svg>
+          <h3>The Workshop</h3><p>Where matter becomes form.</p>
+        </article>
+        <article class="form-card">
+          <div class="number">FORM / 02</div>
+          <svg class="form-symbol" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="27" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="40" cy="40" rx="12" ry="27" fill="none" stroke="currentColor" stroke-width="1"/><path d="M13 40h54M19 26h42M19 54h42" stroke="currentColor" stroke-width=".8" opacity=".7"/><path d="M45 13l8-3-2 8" fill="none" stroke="#b69a68" stroke-width="1.2"/><circle cx="58" cy="25" r="3" fill="#b69a68"/></svg>
+          <h3>The Exchange</h3><p>Where distance becomes relation.</p>
+        </article>
+        <article class="form-card">
+          <div class="number">FORM / 03</div>
+          <svg class="form-symbol" viewBox="0 0 80 80" aria-hidden="true"><path d="M13 64V16h54v48Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M22 25h36M22 34h36M22 43h36M22 52h24" stroke="currentColor" stroke-width=".9"/><path d="M53 48l8 8-8 8" fill="none" stroke="#b69a68" stroke-width="1.1"/><circle cx="40" cy="16" r="3" fill="#b69a68"/></svg>
+          <h3>The Framework</h3><p>Where scale finds order.</p>
+        </article>
+        <article class="form-card">
+          <div class="number">FORM / 04</div>
+          <svg class="form-symbol" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 12v19M40 31L17 52M40 31l23 21M17 52v13M63 52v13M40 31v34" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="40" cy="12" r="4" fill="#b69a68"/><circle cx="17" cy="52" r="4" fill="none" stroke="currentColor"/><circle cx="63" cy="52" r="4" fill="none" stroke="currentColor"/><circle cx="40" cy="65" r="4" fill="none" stroke="currentColor"/><path d="M24 65h32" stroke="currentColor" stroke-width=".8" opacity=".45"/></svg>
+          <h3>The Confluence</h3><p>Where making, building, and enterprise meet.</p>
+        </article>
+        <article class="form-card">
+          <div class="number">FORM / 05</div>
+          <svg class="form-symbol" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 9l26 12v20c0 15-10 24-26 31C24 65 14 56 14 41V21Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M40 20v42M24 31h32M24 48h32" stroke="currentColor" stroke-width=".8" opacity=".75"/><circle cx="40" cy="40" r="6" fill="none" stroke="#b69a68" stroke-width="1.2"/></svg>
+          <h3>The Civic Field</h3><p>Where private action meets public structure.</p>
+        </article>
+      </div>
+      <div class="forms-foot"><span>Five structures</span><span>One interconnected world</span></div>
+    </section>
+
+    <section class="passage" id="passage">
+      <div class="section-copy reveal">
+        <div class="section-index"><span>02</span> / Passage</div>
+        <h2>Every route<br>changes the map.</h2>
+        <p>Every departure leaves a trace; every return changes the way distance is understood.</p>
+      </div>
+      <div class="route-art reveal delay-1">
+        <svg viewBox="0 0 780 480" role="img" aria-label="An abstract journey represented by seven connected points">
+          <defs><linearGradient id="routeGlow" x1="0" x2="1"><stop offset="0" stop-color="#b7a17a" stop-opacity=".15"/><stop offset=".48" stop-color="#718b80"/><stop offset="1" stop-color="#b7a17a" stop-opacity=".55"/></linearGradient></defs>
+          <path class="route-path draw" stroke="url(#routeGlow)" d="M56 325 C95 282 112 169 205 184 S297 330 365 270 S446 110 520 151 S617 325 692 245"/>
+          <path class="route-path" d="M56 325 C145 390 248 385 365 270 S574 65 692 245" opacity=".38"/>
+          <g><circle class="route-node" cx="56" cy="325" r="7"/><circle class="route-halo" cx="56" cy="325" r="9"/><circle class="route-node" cx="205" cy="184" r="6"/><circle class="route-node hot" cx="365" cy="270" r="7"/><circle class="route-halo" cx="365" cy="270" r="9" style="animation-delay:1s"/><circle class="route-node" cx="520" cy="151" r="6"/><circle class="route-node" cx="692" cy="245" r="7"/><circle class="route-node" cx="126" cy="365" r="3" opacity=".5"/><circle class="route-node" cx="603" cy="315" r="3" opacity=".5"/></g>
+          <g fill="#87918a" opacity=".55"><circle cx="85" cy="95" r="1.5"/><circle cx="273" cy="79" r="1.5"/><circle cx="442" cy="402" r="1.5"/><circle cx="742" cy="103" r="1.5"/></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="encounters">
+      <div class="encounter-layout">
+        <div class="section-copy reveal"><div class="section-index"><span>03</span> / Encounters</div><h2>Strangers<br>become stars.</h2><p>Brief crossings. Different gravities. A larger sky.</p></div>
+        <div class="constellation reveal delay-1">
+          <svg viewBox="0 0 760 520" role="img" aria-label="A constellation of distinct lights connected by delicate lines">
+            <g class="constellation-orbit"><ellipse class="constellation-ring" cx="380" cy="260" rx="290" ry="112" transform="rotate(-20 380 260)"/><ellipse class="constellation-ring" cx="380" cy="260" rx="230" ry="188" transform="rotate(35 380 260)"/><ellipse class="constellation-ring" cx="380" cy="260" rx="150" ry="242" transform="rotate(-45 380 260)"/></g>
+            <g class="constellation-orbit reverse"><path class="constellation-line" d="M92 340 L194 128 L335 232 L475 95 L650 255 L530 401 L335 232 L166 420 L92 340"/><path class="constellation-line" d="M194 128 L530 401 M475 95 L166 420 M92 340 L650 255"/></g>
+            <g><circle class="constellation-node" cx="92" cy="340" r="4"/><circle class="constellation-ring" cx="92" cy="340" r="14"/><circle class="constellation-node" cx="194" cy="128" r="6"/><circle class="constellation-ring" cx="194" cy="128" r="23"/><circle class="constellation-node" cx="335" cy="232" r="8"/><circle class="constellation-ring" cx="335" cy="232" r="32"/><circle class="constellation-node" cx="475" cy="95" r="4.5"/><circle class="constellation-ring" cx="475" cy="95" r="18"/><circle class="constellation-node" cx="650" cy="255" r="6"/><circle class="constellation-ring" cx="650" cy="255" r="22"/><circle class="constellation-node" cx="530" cy="401" r="3.5"/><circle class="constellation-ring" cx="530" cy="401" r="16"/><circle class="constellation-node" cx="166" cy="420" r="5"/><circle class="constellation-ring" cx="166" cy="420" r="21"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="leverage" id="leverage">
+      <div class="section-copy reveal"><div class="section-index"><span>04</span> / Leverage</div><h2>Small forces.<br>Long shadows.</h2><p>A seed, a tool, a patient season. What grows is more than what was held.</p></div>
+      <div class="leverage-art reveal delay-1">
+        <svg viewBox="0 0 800 560" role="img" aria-label="A seed and a lever transform into a branching, growing form">
+          <defs><linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5b28c"/><stop offset="1" stop-color="#73877b"/></linearGradient><radialGradient id="seedGrad"><stop offset="0" stop-color="#d4c398"/><stop offset="1" stop-color="#8d9a7a"/></radialGradient></defs>
+          <g opacity=".55"><circle cx="580" cy="185" r="108" fill="none" stroke="#c1ad82" stroke-width=".7" stroke-dasharray="2 7"/><circle cx="580" cy="185" r="76" fill="none" stroke="#c1ad82" stroke-width=".7"/><circle cx="580" cy="185" r="4" fill="#c1ad82"/><path class="sun-ray" d="M580 42 V20 M580 350 V328 M437 185 H415 M745 185 H723 M479 84 L464 69 M696 301 L681 286 M681 84 L696 69 M464 301 L479 286"/></g>
+          <g class="beam"><path d="M150 360 L636 210" stroke="url(#beamGrad)" stroke-width="6" stroke-linecap="round"/><path d="M378 289 L326 386 L431 386 Z" fill="#a7a38e" opacity=".72"/><circle cx="378" cy="289" r="8" fill="#c2a775"/><circle cx="378" cy="289" r="18" fill="none" stroke="#b9a47c" stroke-width=".8"/></g>
+          <g class="seed"><ellipse cx="147" cy="360" rx="20" ry="12" fill="url(#seedGrad)" transform="rotate(-32 147 360)"/><path class="branch" d="M147 360 C136 327 143 302 166 281 C183 265 193 247 190 224"/><path class="branch" d="M158 321 C129 308 113 288 110 264 C133 265 154 281 158 321"/><path class="branch" d="M169 282 C188 277 208 261 214 241 C193 238 178 250 169 282"/><path class="branch" d="M188 244 C170 220 169 196 184 177 C202 194 205 220 188 244"/><path class="branch" d="M147 360 C126 380 116 398 117 420"/><ellipse class="seed-core" cx="134" cy="348" rx="6" ry="3" transform="rotate(-32 134 348)"/></g>
+          <g fill="none" stroke="#9aa390" stroke-width=".75" opacity=".55"><path d="M92 454 C172 430 237 451 290 426 S397 399 470 416"/><path d="M86 474 C183 454 246 478 318 450"/><path d="M520 429 C590 411 643 429 713 400"/></g>
+          <g fill="#a2a48d"><circle cx="234" cy="119" r="2"/><circle cx="293" cy="86" r="1.5"/><circle cx="703" cy="110" r="2"/><circle cx="735" cy="305" r="1.5"/></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="open-loop">
+      <div class="loop-art reveal">
+        <svg viewBox="0 0 620 520" role="img" aria-label="An almost-closed circle with a small opening and a point of light">
+          <defs><linearGradient id="loopGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9aab9e"/><stop offset=".6" stop-color="#607b75"/><stop offset="1" stop-color="#b79b6d"/></linearGradient></defs>
+          <circle class="loop-glow" cx="310" cy="260" r="185"/><path class="loop-line" stroke="url(#loopGrad)" d="M470 118 A202 202 0 1 0 486 348" stroke-dasharray="2 1"/><path class="loop-line" d="M486 348 Q500 365 512 382" opacity=".35"/><path class="loop-gap" d="M468 118 Q482 103 493 91"/><circle class="loop-spark" cx="480" cy="105" r="5"/><circle cx="480" cy="105" r="18" fill="none" stroke="#b99d6d" opacity=".4" stroke-width=".8"/>
+          <g stroke="#84988b" stroke-width=".7" fill="none" opacity=".6"><path d="M310 58 V30 M310 490 V462 M108 260 H80 M540 260 H512"/><path d="M167 117 L148 98 M453 403 L472 422 M167 403 L148 422"/></g><g fill="#9ca795"><circle cx="310" cy="58" r="2"/><circle cx="108" cy="260" r="2"/><circle cx="310" cy="462" r="2"/></g>
+        </svg>
+      </div>
+      <div class="section-copy reveal delay-1"><div class="section-index"><span>05</span> / The open loop</div><h2>Not finished.<br>Still becoming.</h2><p>Some circles remain open so that something new can enter.</p></div>
+    </section>
+
+    <section class="winter" id="winter">
+      <canvas id="snow" aria-hidden="true"></canvas><div class="winter-top"><div><div class="section-index"><span>06</span> / Winter light</div><h2>Between silence<br>and dawn.</h2></div></div>
+      <div class="winter-copy reveal"><div class="moon" aria-hidden="true"></div><p>Bonne nuit, old year.</p><div class="final-line">The world opens.</div></div>
+      <div class="horizon"></div>
+      <footer class="footer"><span>End of chapter one</span><span class="closing">Let the next light find its way.</span><span>◦ &nbsp; 2027</span></footer>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canvas = document.getElementById('earthCanvas');
+    const ctx = canvas.getContext('2d');
+    const wrap = document.getElementById('sphereWrap');
+    const card = document.getElementById('pointCard');
+    const cardNumber = document.getElementById('pointNumber');
+    const cardTitle = document.getElementById('pointTitle');
+    const cardMeta = document.getElementById('pointMeta');
+    const topbar = document.getElementById('topbar');
+    const points = [
+      {id:'01',lat:36.65,lon:117.12,title:'The first threshold',meta:'A trace in the wider field',dx:-12,dy:-16},
+      {id:'02',lat:23.02,lon:113.75,title:'The material world',meta:'A trace in the wider field',dx:-43,dy:-27},
+      {id:'03',lat:35.10,lon:118.35,title:'The working ground',meta:'A trace in the wider field',dx:14,dy:-20},
+      {id:'04',lat:23.13,lon:113.26,title:'The distant exchange',meta:'A trace in the wider field',dx:-22,dy:20},
+      {id:'05',lat:23.35,lon:116.68,title:'The meeting of scales',meta:'A trace in the wider field',dx:0,dy:-38},
+      {id:'06',lat:22.54,lon:114.06,title:'The ordered field',meta:'A trace in the wider field',dx:24,dy:17},
+      {id:'07',lat:22.32,lon:114.17,title:'The public horizon',meta:'A trace in the wider field',dx:47,dy:-22}
+    ];
+    const continents = [
+      [[-10,72],[12,72],[28,67],[38,58],[53,59],[67,69],[85,72],[104,76],[123,72],[142,63],[158,56],[166,48],[151,43],[139,36],[129,29],[121,20],[111,17],[105,9],[94,7],[83,10],[76,20],[65,23],[55,28],[48,37],[37,42],[29,48],[17,48],[5,56],[-7,60],[-10,72]],
+      [[-17,36],[-4,37],[10,34],[25,32],[35,25],[43,12],[40,-5],[34,-18],[25,-34],[14,-35],[6,-23],[-1,-10],[-10,4],[-15,20],[-17,36]],
+      [[-168,64],[-150,70],[-135,62],[-124,54],[-112,51],[-103,44],[-95,30],[-83,24],[-79,10],[-91,8],[-103,17],[-112,27],[-126,40],[-144,50],[-160,53],[-168,64]],
+      [[-80,11],[-67,10],[-53,2],[-47,-8],[-52,-24],[-59,-39],[-69,-55],[-76,-43],[-80,-19],[-80,11]],
+      [[112,-11],[127,-10],[140,-14],[153,-25],[146,-38],[132,-43],[117,-35],[112,-22], [112,-11]],
+      [[-53,82],[-35,78],[-22,68],[-34,59],[-48,61],[-58,70],[-53,82]]
+    ];
+    let width=0,height=0,dpr=1,cx=0,cy=0,radius=220,yaw=0,pitch=-.10,zoom=1,dragging=false,lastX=0,lastY=0,velocityX=0,velocityY=0,paused=false,hovered=-1,selected=-1,lastFrame=0;
+    const CENTER_LON=116;
+    const stars=Array.from({length:190},(_,i)=>({x:Math.random(),y:Math.random(),r:Math.random()*1.15+.2,a:Math.random()*.42+.08,phase:Math.random()*6.28}));
+    let landDots=[];
+    const pointInPoly=(x,y,poly)=>{let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];const intersect=((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi+1e-9)+xi);if(intersect)inside=!inside;}return inside;};
+    const rand=(seed)=>{let t=seed+0x6D2B79F5;return()=>{t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};};
+    const random=rand(20261231);
+    continents.forEach(poly=>{const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]);const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);let tries=0,added=0;while(added<210&&tries<6000){tries++;const lon=minX+random()*(maxX-minX),lat=minY+random()*(maxY-minY);if(pointInPoly(lon,lat,poly)){landDots.push({lat,lon,size:.35+random()*.95,alpha:.16+random()*.28});added++;}}});
+    const rotatePoint=(lat,lon)=>{const la=lat*Math.PI/180,lo=(lon-CENTER_LON)*Math.PI/180;let x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);const cyaw=Math.cos(yaw),syaw=Math.sin(yaw);const xx=x*cyaw-z*syaw,zz=x*syaw+z*cyaw;const cp=Math.cos(pitch),sp=Math.sin(pitch);return{x:xx,y:y*cp-zz*sp,z:y*sp+zz*cp};};
+    const project=(p)=>({x:cx+p.x*radius*zoom,y:cy-p.y*radius*zoom,z:p.z});
+    const color=(rgba,a)=>rgba.replace('A',a.toFixed(3));
+    function resize(){const rect=wrap.getBoundingClientRect();width=rect.width;height=rect.height;dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(window.innerWidth<=760){cx=width*.50;cy=height*.57;radius=Math.min(width*.39,height*.34);}else{cx=width*.64;cy=height*.52;radius=Math.min(width*.285,height*.405);}draw();}
+    function drawLine(points2d,stroke,lineWidth=1,alpha=1){ctx.beginPath();let drawing=false;for(const p of points2d){if(p.z>.012){const q=project(p);if(!drawing){ctx.moveTo(q.x,q.y);drawing=true;}else ctx.lineTo(q.x,q.y);}else drawing=false;}ctx.strokeStyle=stroke;ctx.globalAlpha=alpha;ctx.lineWidth=lineWidth;ctx.stroke();ctx.globalAlpha=1;}
+    function drawGrid(){ctx.save();ctx.beginPath();ctx.arc(cx,cy,radius*zoom,0,Math.PI*2);ctx.clip();
+      for(let lat=-75;lat<=75;lat+=25){const arr=[];for(let lon=-180;lon<=180;lon+=3)arr.push(rotatePoint(lat,lon));drawLine(arr,'rgba(186,211,202,.19)',.65);}
+      for(let lon=-180;lon<180;lon+=20){const arr=[];for(let lat=-89;lat<=89;lat+=2)arr.push(rotatePoint(lat,lon));drawLine(arr,'rgba(186,211,202,.18)',.65);}
+      ctx.restore();}
+    function drawLand(){ctx.save();ctx.beginPath();ctx.arc(cx,cy,radius*zoom,0,Math.PI*2);ctx.clip();
+      for(const d of landDots){const p=rotatePoint(d.lat,d.lon);if(p.z>.04){const q=project(p);ctx.beginPath();ctx.arc(q.x,q.y,d.size*zoom,0,Math.PI*2);ctx.fillStyle=color('rgba(194,202,177,A)',d.alpha);ctx.fill();}}
+      continents.forEach(poly=>{const line=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];const steps=Math.max(2,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3));for(let s=0;s<steps;s++){const t=s/steps;line.push(rotatePoint(a[1]+(b[1]-a[1])*t,a[0]+(b[0]-a[0])*t));}}drawLine(line,'rgba(202,213,192,.35)',.75);});
+      ctx.restore();}
+    function drawSphere(){const r=radius*zoom;const g=ctx.createRadialGradient(cx-r*.32,cy-r*.42,r*.04,cx,cy,r*1.15);g.addColorStop(0,'#526d70');g.addColorStop(.38,'#29454d');g.addColorStop(.78,'#172c34');g.addColorStop(1,'#0e1d25');ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=g;ctx.shadowColor='rgba(43,76,78,.45)';ctx.shadowBlur=48;ctx.fill();ctx.shadowBlur=0;
+      const shade=ctx.createRadialGradient(cx-r*.34,cy-r*.38,r*.1,cx+r*.12,cy+r*.08,r*1.03);shade.addColorStop(0,'rgba(235,225,197,.10)');shade.addColorStop(.55,'rgba(9,20,26,0)');shade.addColorStop(1,'rgba(4,12,18,.72)');ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=shade;ctx.fill();
+      ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='rgba(209,218,202,.6)';ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,r+5*zoom,0,Math.PI*2);ctx.strokeStyle='rgba(173,194,179,.17)';ctx.lineWidth=1;ctx.stroke();}
+    function markerDisplay(i){const p=points[i],q=project(rotatePoint(p.lat,p.lon));if(q.z<=.015)return null;let x=q.x,y=q.y;if(i===0){x-=27*zoom;y-=12*zoom;}if(i===2){x+=27*zoom;y+=12*zoom;}if(i===1){x-=38*zoom;y-=22*zoom;}if(i===3){x-=18*zoom;y+=19*zoom;}if(i===4){y-=37*zoom;}if(i===5){x+=23*zoom;y+=15*zoom;}if(i===6){x+=43*zoom;y-=22*zoom;}return{anchor:q,x,y,z:q.z};}
+    function drawMarkers(){const positions=[];for(let i=0;i<points.length;i++){const p=markerDisplay(i);positions.push(p);if(!p)continue;const {anchor,x,y}=p;ctx.save();ctx.strokeStyle='rgba(202,177,126,.5)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(anchor.x,anchor.y);ctx.lineTo(x,y);ctx.stroke();ctx.beginPath();ctx.arc(anchor.x,anchor.y,2.2*zoom,0,Math.PI*2);ctx.fillStyle='rgba(221,207,173,.75)';ctx.fill();
+        const active=i===hovered||i===selected;ctx.beginPath();ctx.arc(x,y,(active?10:7)*zoom,0,Math.PI*2);ctx.fillStyle='rgba(198,169,116,.13)';ctx.fill();ctx.beginPath();ctx.arc(x,y,(active?5.4:4)*zoom,0,Math.PI*2);ctx.fillStyle=active?'#f1d9a7':'#d0b27a';ctx.shadowColor='rgba(213,183,129,.8)';ctx.shadowBlur=active?18:10;ctx.fill();ctx.shadowBlur=0;ctx.beginPath();ctx.arc(x,y,(active?9:7)*zoom,0,Math.PI*2);ctx.strokeStyle='rgba(226,211,177,.72)';ctx.lineWidth=.7;ctx.stroke();ctx.fillStyle='rgba(233,230,216,.88)';ctx.font=`${Math.max(8,8*zoom)}px Helvetica,Arial,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(points[i].id,x,y-15*zoom);ctx.restore();}
+      return positions;}
+    let markerPositions=[];
+    function drawOrbit(){ctx.save();ctx.translate(cx,cy);ctx.rotate(-.19);ctx.beginPath();ctx.ellipse(0,0,radius*1.28*zoom,radius*.28*zoom,0,0,Math.PI*2);ctx.strokeStyle='rgba(141,161,148,.27)';ctx.lineWidth=.8;ctx.setLineDash([2,7]);ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+    function renderStars(t){for(const s of stars){s.phase+=.0007;const alpha=s.a*(.74+.26*Math.sin(s.phase+t*.0003));ctx.fillStyle=`rgba(105,127,123,${alpha})`;ctx.beginPath();ctx.arc(s.x*width,s.y*height,s.r,0,Math.PI*2);ctx.fill();}}
+    function draw(){if(!ctx||!width||!height)return;ctx.clearRect(0,0,width,height);renderStars(performance.now());drawOrbit();drawSphere();drawGrid();drawLand();markerPositions=drawMarkers();}
+    function frame(t){if(t-lastFrame<32){requestAnimationFrame(frame);return;}lastFrame=t;if(!paused&&!dragging&&!reduced){yaw+=.00035+velocityX*.8;pitch=Math.max(-.48,Math.min(.48,pitch+velocityY*.5));velocityX*=.94;velocityY*=.94;}draw();if(!reduced)requestAnimationFrame(frame);}
+    function setCard(i,clientX,clientY){if(i<0){card.classList.remove('visible');return;}const p=points[i];cardNumber.textContent=`Point ${p.id}`;cardTitle.textContent=p.title;cardMeta.textContent=p.meta;const rect=wrap.getBoundingClientRect();let x=(clientX??markerPositions[i]?.x+rect.left??rect.width/2)-rect.left;let y=(clientY??markerPositions[i]?.y+rect.top??rect.height/2)-rect.top;card.style.left=Math.max(12,Math.min(width-180,x+18))+'px';card.style.top=Math.max(80,Math.min(height-92,y-24))+'px';card.classList.add('visible');}
+    function nearest(x,y){let found=-1,best=20;markerPositions.forEach((p,i)=>{if(!p)return;const d=Math.hypot(p.x-x,p.y-y);if(d<best){best=d;found=i;}});return found;}
+    let pointerX=0,pointerY=0;
+    canvas.addEventListener('pointerdown',e=>{dragging=true;selected=-1;hovered=-1;card.classList.remove('visible');lastX=e.clientX;lastY=e.clientY;pointerX=e.clientX;pointerY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+    canvas.addEventListener('pointermove',e=>{const rect=canvas.getBoundingClientRect();pointerX=e.clientX;pointerY=e.clientY;if(dragging){const dx=e.clientX-lastX,dy=e.clientY-lastY;yaw+=dx*.006;pitch=Math.max(-1.05,Math.min(1.05,pitch+dy*.005));velocityX=dx*.0008;velocityY=dy*.0005;lastX=e.clientX;lastY=e.clientY;draw();}else{const i=nearest(e.clientX-rect.left,e.clientY-rect.top);if(i!==hovered){hovered=i;if(i>=0)setCard(i,e.clientX-rect.left+rect.left,e.clientY-rect.top+rect.top);else if(selected<0)card.classList.remove('visible');draw();}}});
+    canvas.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;const rect=canvas.getBoundingClientRect();const i=nearest(e.clientX-rect.left,e.clientY-rect.top);if(i>=0){selected=i;hovered=i;setCard(i,e.clientX,e.clientY);}draw();});
+    canvas.addEventListener('pointercancel',()=>{dragging=false;});
+    canvas.addEventListener('pointerleave',()=>{if(!dragging){hovered=-1;if(selected<0)card.classList.remove('visible');draw();}});
+    canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.5,zoom+(e.deltaY<0?.06:-.06)));draw();},{passive:false});
+    document.getElementById('zoomIn').addEventListener('click',()=>{zoom=Math.min(1.5,zoom+.1);draw();});
+    document.getElementById('zoomOut').addEventListener('click',()=>{zoom=Math.max(.72,zoom-.1);draw();});
+    document.getElementById('resetGlobe').addEventListener('click',()=>{yaw=0;pitch=-.10;zoom=1;selected=-1;hovered=-1;card.classList.remove('visible');paused=false;document.getElementById('pauseGlobe').textContent='Pause';draw();});
+    document.getElementById('pauseGlobe').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'Resume':'Pause';});
+    resize();window.addEventListener('resize',resize,{passive:true});if(!reduced)requestAnimationFrame(frame);else draw();
+
+    const revealItems=document.querySelectorAll('.reveal');if('IntersectionObserver'in window&&!reduced){const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');obs.unobserve(entry.target);}}),{threshold:.14});revealItems.forEach(item=>observer.observe(item));}else revealItems.forEach(item=>item.classList.add('is-visible'));
+    const updateProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;document.documentElement.style.setProperty('--progress',max>0?(window.scrollY/max*100).toFixed(2):0);};window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+    const darkObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)topbar.classList.toggle('on-dark',entry.target.classList.contains('winter')||entry.target.classList.contains('encounters'));}),{threshold:.18});document.querySelectorAll('.winter,.encounters,.hero').forEach(s=>darkObserver.observe(s));
+    function snow(){const c=document.getElementById('snow');if(!c)return;const g=c.getContext('2d');let w=0,h=0,flakes=[];const resizeSnow=()=>{w=c.clientWidth;h=c.clientHeight;const d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);flakes=Array.from({length:100},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,s:Math.random()*.48+.12,a:Math.random()*.45+.12}));};resizeSnow();window.addEventListener('resize',resizeSnow,{passive:true});const drawSnow=()=>{g.clearRect(0,0,w,h);flakes.forEach(f=>{if(!reduced){f.y+=f.s;f.x+=Math.sin(f.y*.008)*.12;}if(f.y>h+4){f.y=-4;f.x=Math.random()*w;}g.beginPath();g.fillStyle=`rgba(230,237,233,${f.a})`;g.arc(f.x,f.y,f.r,0,Math.PI*2);g.fill();});if(!reduced)requestAnimationFrame(drawSnow);};drawSnow();}snow();
+  })();
+  </script>
+</body>
+</html>
