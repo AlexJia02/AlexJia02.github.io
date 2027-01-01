@@ -3,16 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11130f">
+<meta name="theme-color" content="#f6ebd9">
 <meta name="description" content="一场关于山川、光、时间与想象的数字美学漫游。">
 <title>无界 · A Gallery of Atmospheres</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap');
-:root{--ink:#e9e5d9;--muted:#aaa99e;--bg:#11130f;--line:rgba(233,229,217,.2);--serif:"Noto Serif SC",serif;--sans:"DM Sans",sans-serif}
+:root{--ink:#e9e5d9;--muted:#aaa99e;--bg:#11130f;--line:rgba(233,229,217,.2);--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--sans:Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E")}
-.topbar{position:fixed;z-index:30;top:0;left:0;width:100%;padding:25px 4.5vw;display:flex;align-items:center;justify-content:space-between;mix-blend-mode:difference}.mark{font-family:var(--serif);font-size:15px;letter-spacing:.3em}.topnote{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#ddd}.menu{display:flex;gap:25px;font-size:10px;letter-spacing:.16em;color:#ddd}.menu a{opacity:.7;transition:opacity .3s}.menu a:hover{opacity:1}
-.hero{height:100svh;min-height:650px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#41483d 0%,#242a23 33%,#11130f 74%);scroll-snap-align:start}.hero:before{content:"";position:absolute;width:min(68vw,760px);aspect-ratio:1;border:1px solid rgba(231,225,206,.18);border-radius:50%;box-shadow:0 0 0 50px rgba(231,225,206,.018),0 0 0 100px rgba(231,225,206,.014),0 0 100px rgba(212,201,164,.08)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,11,8,.1),transparent 45%,#11130f 100%)}.hero-art{position:absolute;width:min(70vw,820px);height:76%;z-index:1;opacity:.8;animation:appear 2.4s ease both}.hero-art svg{width:100%;height:100%;overflow:visible}.hero-copy{z-index:2;text-align:center;margin-top:-1vh}.eyebrow{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:#c4c2b4}.hero h1{font-family:var(--serif);font-size:clamp(48px,8vw,106px);font-weight:300;letter-spacing:.28em;margin:28px 0 18px;padding-left:.28em}.hero p{font-family:var(--serif);font-size:13px;letter-spacing:.35em;color:#c5c4b8}.enter{display:inline-flex;align-items:center;gap:15px;margin-top:58px;font-size:9px;letter-spacing:.28em;color:#d7d3c6}.enter i{display:block;width:42px;height:1px;background:#bdb8a7;transition:width .4s}.enter:hover i{width:70px}.scrollhint{position:absolute;z-index:3;bottom:34px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.28em;color:#9c9c90;writing-mode:vertical-rl;display:flex;gap:14px;align-items:center}.scrollhint:after{content:"";height:44px;width:1px;background:linear-gradient(#aaa,transparent)}
 section{position:relative;scroll-snap-align:start}.intro{min-height:72vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 24px;background:#11130f}.intro .small{font-size:9px;letter-spacing:.35em;color:#8f9588}.intro h2{font-family:var(--serif);font-weight:300;font-size:clamp(26px,4vw,46px);line-height:2.05;letter-spacing:.12em;margin:34px 0}.intro p{font-family:var(--serif);font-size:12px;line-height:2.5;letter-spacing:.12em;color:#9d9f94}
 .scene{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:9vw 10vw}.scene .copy{position:relative;z-index:2;width:34%;min-width:260px}.num{font-size:9px;letter-spacing:.32em;color:var(--muted)}.scene h2{font-family:var(--serif);font-size:clamp(40px,6vw,76px);font-weight:300;letter-spacing:.2em;margin:22px 0 8px}.scene .en{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:#b2b2a6}.scene .desc{font-family:var(--serif);font-size:12px;line-height:2.4;letter-spacing:.1em;color:#c1c0b5;margin-top:38px;max-width:260px}.scene .art{position:absolute;inset:0 0 0 28%;display:grid;place-items:center}.scene .art svg{width:100%;height:100%;max-height:850px}.scene .caption{position:absolute;bottom:35px;right:5vw;font-size:8px;letter-spacing:.25em;color:rgba(255,255,255,.48)}
 .mountains{background:linear-gradient(160deg,#b9c2bc 0%,#899a94 35%,#4b625d 100%);color:#1b2825}.mountains .num,.mountains .en{color:#354d47}.mountains .desc{color:#31443e}.mountains .caption{color:#253a34}.mountains .art{inset:0 0 0 18%}
@@ -22,33 +19,72 @@ section{position:relative;scroll-snap-align:start}.intro{min-height:72vh;display
 .ink{background:#d5d0c2;color:#252923}.ink .num,.ink .en{color:#626b60}.ink .desc{color:#4f574e}.ink .caption{color:#54594f}.ink .art{inset:0 0 0 16%}
 .light{background:linear-gradient(145deg,#c8a77d,#e3d7bd 48%,#9b8064);color:#30281f}.light .num,.light .en{color:#67513a}.light .desc{color:#514330}.light .caption{color:#5a4732}
 .final{min-height:80vh;background:#10120f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px}.final .seal{width:52px;height:52px;border:1px solid rgba(225,218,198,.55);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:#d4cdbb}.final h2{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,48px);letter-spacing:.2em;margin:35px 0 12px}.final p{font-family:var(--serif);font-size:11px;letter-spacing:.22em;color:#92958a}.footer{position:absolute;bottom:28px;left:5vw;right:5vw;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.2em;color:#666c61}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}.reveal.visible{opacity:1;transform:none}.scene .copy{transition-delay:.15s}
-@keyframes appear{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:.8;transform:none}}
-@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@media(max-width:700px){.topbar{padding:20px 6vw}.topnote{display:none}.menu{gap:14px;font-size:8px}.hero{min-height:600px}.hero-art{width:110vw;height:62%}.hero h1{font-size:54px}.hero p{font-size:10px}.intro{min-height:65vh}.scene{min-height:100svh;padding:13vh 8vw 10vh;align-items:flex-start}.scene .copy{width:80%;min-width:0;margin-top:3vh}.scene h2{font-size:54px}.scene .desc{margin-top:22px;max-width:210px}.scene .art{inset:18% -22% 0 0;opacity:.84}.mountains .art{inset:18% -35% 0 -5%}.ink .art{inset:20% -25% 0 -10%}.scene .caption{bottom:20px;right:7vw}.final{min-height:72vh}}
+.animated .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}.animated .reveal.visible{opacity:1;transform:none}.scene .copy{transition-delay:.15s}
+@media(max-width:700px){.intro{min-height:65vh}.scene{min-height:100svh;padding:13vh 8vw 10vh;align-items:flex-start}.scene .copy{width:80%;min-width:0;margin-top:3vh}.scene h2{font-size:54px}.scene .desc{margin-top:22px;max-width:210px}.scene .art{inset:18% -22% 0 0;opacity:.84}.mountains .art{inset:18% -35% 0 -5%}.ink .art{inset:20% -25% 0 -10%}.scene .caption{bottom:20px;right:7vw}.final{min-height:72vh}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="opening.css">
 </head>
 <body>
 <div class="grain"></div>
-<header class="topbar"><a class="mark" href="#home">無 界</a><div class="topnote">A STUDY OF BEAUTY & TIME</div><nav class="menu"><a href="#mountain">山</a><a href="#sea">海</a><a href="#temple">境</a><a href="#night">星</a></nav></header>
+<header class="topbar">
+  <a class="mark" href="#home" aria-label="無界，回到开屏">
+    <svg width="52" height="38" viewBox="0 0 60 40" aria-hidden="true">
+      <circle cx="36" cy="10" r="5" fill="var(--red)"/>
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 30Q10 29 17 20L22 16L25 11Q31 21 37 24L45 29Q51 31 58 31M15 31Q25 28 32 21L35 20L39 16Q45 26 54 29" stroke-width="1.6"/>
+        <path d="M7 31L19 25L24 19M14 34Q25 34 32 29L37 24M27 35Q36 30 49 33M23 20L20 25M42 24L47 28"/>
+      </g>
+    </svg>
+    <span lang="en">WU JIE</span>
+  </a>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="chapters">
+    目录 <svg width="23" height="18" aria-hidden="true"><path d="M1 5h21M7 13h15" stroke="currentColor"/></svg>
+  </button>
+  <nav class="menu" aria-label="篇章" id="chapters">
+    <a href="#home" aria-current="location">序章</a>
+    <a href="#mountain">山岚</a>
+    <a href="#sea">潮汐</a>
+    <a href="#temple">空庭</a>
+    <a href="#night">星垂</a>
+    <a href="#ink">墨痕</a>
+    <a href="#light">流光</a>
+  </nav>
+  <button class="view" type="button" aria-label="观画" aria-pressed="false" title="观画 · 隐藏题字与导航">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/>
+      <path d="M9 3V9H3 M21 9H15V3 M15 21V15H21 M3 15H9V21"/>
+    </svg>
+  </button>
+</header>
 <main>
-<section class="hero" id="home">
-<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 900 650" fill="none">
-<g stroke="#d5d0bd" stroke-width="1.1" opacity=".65">
-<path d="M90 500 Q250 430 360 270 Q420 190 470 280 Q520 350 585 250 Q645 160 720 330 Q780 420 850 450"/>
-<path d="M150 510 Q280 470 380 320 Q430 245 475 315 Q540 400 600 300 Q650 230 730 380"/>
-<path d="M240 520 Q330 480 410 365 Q455 310 495 360 Q560 435 625 350 Q680 290 760 430" opacity=".55"/>
-<path d="M450 65 C390 170 390 330 450 540 C510 330 510 170 450 65Z" opacity=".7"/>
-<path d="M450 105 C430 200 430 390 450 520 M450 105 C470 200 470 390 450 520" opacity=".45"/>
-<circle cx="450" cy="285" r="145" opacity=".3"/><circle cx="450" cy="285" r="180" opacity=".18"/>
-<path d="M450 20V80 M450 570V630 M180 285H240 M660 285H720" opacity=".5"/>
-</g><circle cx="450" cy="285" r="5" fill="#e5d9b8" opacity=".9"/>
-</svg></div>
-<div class="hero-copy reveal"><div class="eyebrow">A GALLERY OF ATMOSPHERES</div><h1>無 界</h1><p>万象有形，意境无边</p><a class="enter" href="#begin"><span>步入其间</span><i></i><span>ENTER</span></a></div>
-<div class="scrollhint">SCROLL TO WANDER</div>
+<section class="hero" id="home" aria-labelledby="work-title">
+  <picture class="landscape">
+    <source media="(max-aspect-ratio: 4/5)" srcset="assets/ridge-portrait.webp">
+    <img src="assets/ridge.webp" fetchpriority="high" alt="一人背立山巅，远雁飞过红日，衣摆的细线随风隐入山岚。">
+  </picture>
+  <div class="inscription">
+    <h1 id="work-title">
+      <img src="assets/title.webp" alt="無界" width="980" height="490">
+      <svg class="chop" viewBox="0 0 24 44" fill="none" aria-hidden="true">
+        <path fill="var(--red)" d="M2 1L13 1.5 22 1Q24 2 23 5L22.7 20 23 35 22.5 43 12 42.6 2 43 1 39 1.5 29 1 6Z"/>
+        <g stroke="#fff4de" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4L20 4.5 20 40 4 39.5Z"/>
+          <path d="M7 10V18H17V9.5M12 7V18M7 25H10Q10 33 6.5 35M12 22V36H10M17 24L12.5 29Q15 34 17.5 35"/>
+        </g>
+      </svg>
+    </h1>
+    <p>行到水穷处，坐看云起时。</p>
+    <a class="enter" href="#begin">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="22" cy="22" r="21"/>
+        <path d="M22 12V31M15 24L22 31L29 24"/>
+      </svg>
+      步入其间
+    </a>
+  </div>
 </section>
-<section class="intro" id="begin"><div class="reveal"><div class="small">ON BEAUTY · ON PERCEPTION</div><h2>美不止于所见。<br>亦在未言之处。</h2><p>一山一水，一明一暗。<br>在形与无形之间，寻找世界留下的回响。</p></div></section>
+<section class="intro" id="begin"><div class="reveal"><div class="small">PROLOGUE</div><h2>美不止于所见。<br>亦在未言之处。</h2><p>一山一水，一明一暗。<br>在形与无形之间，寻找世界留下的回响。</p></div></section>
 
 <section class="scene mountains" id="mountain"><div class="copy reveal"><div class="num">01 / LANDSCAPE</div><h2>山岚</h2><div class="en">Where silence takes form</div><p class="desc">山不言，风经过它。<br>云雾来去，峰峦便有了呼吸。<br>远近之间，自成天地。</p></div><div class="art" aria-hidden="true"><svg viewBox="0 0 1100 800" preserveAspectRatio="xMidYMid slice">
 <defs><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edf0e8" stop-opacity=".8"/><stop offset="1" stop-color="#d5ded5" stop-opacity="0"/></linearGradient></defs>
@@ -106,7 +142,7 @@ section{position:relative;scroll-snap-align:start}.intro{min-height:72vh;display
 <g fill="#414a3e" opacity=".65"><path d="M480 285Q520 235 560 280Q540 320 500 325Z"/><path d="M630 215Q680 150 710 205Q685 245 645 255Z"/><path d="M350 330Q390 270 420 315Q390 355 365 370Z"/></g>
 <g stroke="#596252" stroke-width="1.4" opacity=".55" fill="none"><path d="M120 680Q200 650 270 675"/><path d="M750 620Q850 580 960 610"/><path d="M180 730Q300 700 400 730"/></g>
 <path d="M790 0V800" stroke="#596252" stroke-width="1" opacity=".2"/>
-</svg></div><div class="caption">落笔成境 · THE BEAUTY OF A GESTURE</div></section>
+</svg></div><div class="caption">落笔成境 · A SINGLE STROKE</div></section>
 
 <section class="scene light" id="light"><div class="copy reveal"><div class="num">06 / THE GOLDEN HOUR</div><h2>流光</h2><div class="en">The tenderness of transience</div><p class="desc">光从指间经过，<br>把寻常的一刻，<br>照成值得珍藏的永恒。</p></div><div class="art" aria-hidden="true"><svg viewBox="0 0 1100 800" preserveAspectRatio="xMidYMid slice">
 <circle cx="690" cy="300" r="170" fill="#f6e6c7" opacity=".42"/>
@@ -117,14 +153,72 @@ section{position:relative;scroll-snap-align:start}.intro{min-height:72vh;display
 <g stroke="#e8d6b3" stroke-width="2" opacity=".55"><path d="M250 590Q240 520 200 500"/><path d="M300 620Q330 540 380 520"/><path d="M980 630Q1000 550 1040 535"/></g>
 </svg></div><div class="caption">浮生片刻 · A MOMENT MADE ETERNAL</div></section>
 
-<section class="final"><div class="seal">境</div><h2>意犹未尽</h2><p>世界辽阔，愿你始终保有感受它的能力。</p><div class="footer"><span>無 界 · A GALLERY OF ATMOSPHERES</span><span>END / BEGIN AGAIN</span></div></section>
+<section class="final"><div class="seal">境</div><h2>意犹未尽</h2><p>世界辽阔，愿你始终保有感受它的能力。</p><div class="footer"><span>無 界 · A GALLERY OF ATMOSPHERES</span><a href="#home">END / BEGIN AGAIN ↑</a></div></section>
 </main>
 <script>
-const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.18});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-const links=[...document.querySelectorAll('.menu a')];
-const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-const navObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.style.opacity=a.getAttribute('href')==='#'+entry.target.id?'1':'.55')}})},{threshold:.55});
-sections.forEach(s=>navObserver.observe(s));
+const bar = document.querySelector('.topbar');
+const toggle = bar.querySelector('.toggle');
+const view = bar.querySelector('.view');
+const links = [...bar.querySelectorAll('.menu a')];
+const body = document.body;
+
+function setMenu(open) {
+  bar.classList.toggle('expanded', open);
+  toggle.setAttribute('aria-expanded', String(open));
+}
+function setView(on) {
+  body.classList.toggle('viewing', on);
+  view.setAttribute('aria-pressed', String(on));
+  view.title = on ? '显示题字与导航' : '观画 · 隐藏题字与导航';
+}
+toggle.addEventListener('click', () => setMenu(!bar.classList.contains('expanded')));
+view.addEventListener('click', () => setView(!body.classList.contains('viewing')));
+document.addEventListener('click', event => {
+  if (!toggle.contains(event.target)) setMenu(false);
+});
+bar.addEventListener('focusout', event => {
+  if (event.relatedTarget && !bar.contains(event.relatedTarget)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (bar.classList.contains('expanded')) {
+    setMenu(false);
+    toggle.focus();
+  }
+  setView(false);
+});
+
+// The section beneath the fixed header sets the ink and active chapter.
+const chapters = [...document.querySelectorAll('main > section')];
+let current;
+function syncChapter() {
+  const y = bar.offsetHeight / 2;
+  const section = chapters.find(item => item.getBoundingClientRect().bottom > y);
+  if (!section || section === current) return;
+  current = section;
+  const home = section.id === 'home';
+  body.classList.toggle('gallery', !home);
+  if (!home) setView(false);
+  bar.classList.toggle('dark', section.matches('.intro, .temple, .night, .final'));
+  for (const link of links) {
+    if (link.hash === '#' + section.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll', syncChapter, {passive: true});
+window.addEventListener('resize', syncChapter);
+syncChapter();
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: .18});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  body.classList.add('animated');
+}
 </script>
 </body></html>

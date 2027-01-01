@@ -1,0 +1,168 @@
+:root {
+  --paper: #f6ebd9;
+  --charcoal: #292923;
+  --red: #ad3d29;
+  --edge: 5vw;
+}
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px }
+button { background: none; border: 0; cursor: pointer; padding: 0 }
+.topbar {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  padding: clamp(14px, 3.4svh, 42px) var(--edge);
+  display: flex;
+  align-items: center;
+  color: var(--charcoal);
+  font: 400 14px/1.5 var(--serif);
+  transition: color .4s;
+}
+.topbar.dark { color: var(--paper); --red: #ef987d }
+.mark, .toggle, .menu, .view, .enter { display: flex; align-items: center }
+.mark { gap: 14px; margin-right: auto; min-height: 44px }
+.mark span { font: 16px Georgia, "Times New Roman", serif; letter-spacing: .25em; white-space: nowrap }
+.menu { gap: clamp(22px, 2.7vw, 56px) }
+.menu a { position: relative; display: grid; place-items: center; height: 44px; letter-spacing: .18em; white-space: nowrap }
+.menu a::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+  transform: scale(0);
+  transition: transform .25s;
+}
+.menu a[aria-current], .menu a:hover, .toggle:hover, .view:hover, .enter:hover { color: var(--red) }
+.menu a[aria-current]::after, .menu a:hover::after { transform: scale(1) }
+.toggle, .view[aria-pressed="false"] path:last-child, .view[aria-pressed="true"] path:first-child { display: none }
+.view {
+  position: relative;
+  margin: 0 -11px 0 4.4vw;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+}
+.view::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 2vw - 10px);
+  width: 1px;
+  height: 16px;
+  background: currentColor;
+  opacity: .35;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  height: 100svh;
+  min-height: 340px;
+  background: var(--paper);
+  color: var(--charcoal);
+  font-family: var(--serif);
+}
+.landscape, .landscape img { position: absolute; inset: 0; width: 100%; height: 100% }
+.landscape img { object-fit: cover; object-position: 52% 50%; filter: saturate(.66) }
+.inscription {
+  position: absolute;
+  left: 12%;
+  top: 34%;
+  width: min(26vw, 53svh);
+  mix-blend-mode: multiply;
+  animation: unveil 1.65s ease-out;
+}
+.inscription h1 { margin: 0; position: relative; font-size: 10vw; font-weight: 400 }
+.inscription img { display: block; width: 100%; height: auto; opacity: .9 }
+.chop { position: absolute; top: 16%; left: 100%; width: 6.5%; transform: rotate(2deg) }
+.inscription p, .enter { margin-left: 6%; white-space: nowrap }
+.inscription p {
+  font-size: clamp(15px, 1.32vw, 27px);
+  line-height: 1.9;
+  letter-spacing: .21em;
+  margin-block: clamp(14px,3svh,36px) 0;
+}
+.enter {
+  width: max-content;
+  gap: 18px;
+  margin-top: clamp(26px, 6svh, 75px);
+  font-size: clamp(14px,1.04vw,20px);
+  letter-spacing: .3em;
+  transition: color .3s;
+}
+.enter circle { stroke-opacity: .6 }
+.enter path { transition: transform .4s }
+.enter:hover path { transform: translateY(3px) }
+@keyframes unveil {
+  from { opacity: 0; transform: translateY(10px) }
+  to { opacity: 1; transform: none }
+}
+@media (min-aspect-ratio: 21/9) {
+  .landscape img { object-position: center 49% }
+  .inscription { left: 16%; top: 29% }
+}
+@media (min-aspect-ratio: 8/3) {
+  .landscape { max-width: 266svh; margin: auto; mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent) }
+  .inscription { left: calc(50% - 90svh) }
+  .inscription p { font-size: 3.5svh }
+}
+@media (max-aspect-ratio: 6/5) {
+  .landscape img { object-position: 50% center }
+  .inscription { top: 36.5%; left: 8%; width: 31vw }
+}
+@media (max-aspect-ratio: 4/5) {
+  .landscape img { object-position: center 63% }
+  .inscription { top: 17%; left: 10%; width: min(45vw, 23svh) }
+  .inscription p { font-size: clamp(13px, 3.5vw, 2.2svh); letter-spacing: .14em; margin-top: 1.5svh }
+  .enter { margin-top: 3svh; font-size: clamp(13px, 3vw, 18px); gap: 12px; min-height: 44px }
+  .enter svg { width: 36px }
+}
+@media (max-width: 850px) {
+  :root { --edge: 6vw }
+  .mark { gap: 9px }
+  .mark span { font-size: 14px }
+  .mark svg { width: 42px }
+  .topbar { padding-block: 14px; flex-wrap: wrap }
+  .toggle { display: flex; height: 44px; gap: 10px; letter-spacing: .15em }
+  .view { margin-left: 28px }
+  .view::before { right: calc(100% + 8px) }
+  .menu {
+    display: none;
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+    padding: 8px 0;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .menu a { font-size: 13px; letter-spacing: .08em; min-width: 34px }
+  .topbar.expanded { color: var(--charcoal); background: var(--paper); --red: #ad3d29 }
+  .expanded .menu { display: flex }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .topbar { padding-block: 4px }
+  .inscription { top: 34%; left: 9%; width: min(25vw, 43svh) }
+  .inscription p { font-size: 13px; margin-top: 8px; letter-spacing: .12em }
+  .enter { margin-top: 12px; gap: 10px; font-size: 13px }
+  .enter svg { width: 34px }
+}
+@media (min-aspect-ratio: 81/100) and (max-aspect-ratio: 6/5) and (max-width: 600px) {
+  .inscription { top: 37%; width: 35vw }
+  .inscription p { font-size: 13px; letter-spacing: .08em }
+  .enter { margin-top: 2svh }
+}
+@media (max-height: 680px) and (max-aspect-ratio: 4/5) {
+  .inscription { top: max(76px, 15svh) }
+  .enter { margin-top: 1svh }
+}
+@media (scripting: none) {
+  .view, .toggle { display: none }
+  .menu { display: flex }
+  .topbar { position: absolute }
+}
+.gallery .view, .viewing .view::before { display: none }
+.viewing .inscription, .viewing .mark, .viewing .menu, .viewing .toggle { visibility: hidden }
+.viewing .view { opacity: .55 }
+.viewing .view:hover, .viewing .view:focus-visible { opacity: 1 }
